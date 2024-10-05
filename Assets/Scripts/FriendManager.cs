@@ -9,10 +9,13 @@ public class FriendManager : MonoBehaviour
 
     public List<Friend> allFriends = new List<Friend>();
     public Transform friendsParent;
-    public UnityEvent startSimulation;
     public GameObject startButton;
     public GameObject resetButton;
 
+    public UnityEvent startSimulation;
+    public UnityEvent simulationUpdate;
+
+    private bool runningSimulation;
     private List<Vector2> initialPos = new List<Vector2>();
 
     // Start is called before the first frame update
@@ -34,11 +37,16 @@ public class FriendManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (runningSimulation)
+        {
+            simulationUpdate.Invoke();
+        }
     }
 
     public void StartSimulation()
     {
+        runningSimulation = true;
+
         EnableFriends();
         startSimulation.Invoke();
         startButton.SetActive(false);
@@ -47,11 +55,13 @@ public class FriendManager : MonoBehaviour
 
     public void ResetSimulation()
     {
+        runningSimulation = false;
+
         DisableFriends();
         resetButton.SetActive(false);
         startButton.SetActive(true);
 
-        for(int i = 0; i < allFriends.Count; i++)
+        for (int i = 0; i < allFriends.Count; i++)
         {
             allFriends[i].transform.position = initialPos[i];
         }

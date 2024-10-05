@@ -13,4 +13,10 @@ namespace RuntimeNodeEditor
         Single,
         Multiple
     }
+
+    public enum SocketType
+    {
+        Movement,
+        Boolean,
+    }
 }

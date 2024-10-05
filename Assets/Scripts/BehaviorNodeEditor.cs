@@ -11,6 +11,8 @@ public class BehaviorNodeEditor : NodeEditor
             //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
             .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
             .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
+            .Add("detection/has friend in radius", ()=>Graph.Create("Nodes/HasFriendInRadiusNode"))
+            .Add("operation/switch", ()=>Graph.Create("Nodes/SwitchNode"))
             .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
             .Build();
 

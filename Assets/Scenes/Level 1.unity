@@ -578,11 +578,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   allFriends: []
   friendsParent: {fileID: 1001260054}
+  startButton: {fileID: 1068938876}
+  resetButton: {fileID: 1246428588}
   startSimulation:
     m_PersistentCalls:
       m_Calls: []
-  startButton: {fileID: 1068938876}
-  resetButton: {fileID: 1246428588}
+  simulationUpdate:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &1188473745
 Transform:
   m_ObjectHideFlags: 0
@@ -1273,11 +1276,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.96
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.79
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.z
