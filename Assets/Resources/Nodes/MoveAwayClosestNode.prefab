@@ -156,7 +156,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: move away from clseset friend
+  m_text: move away from closest
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 45609f4d231664e06805979fb7296e31, type: 2}
   m_sharedMaterial: {fileID: 4950780700770063097, guid: 45609f4d231664e06805979fb7296e31, type: 2}
@@ -309,7 +309,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6290086046137204442}
-  - component: {fileID: 1066819570062072488}
+  - component: {fileID: 2433976557712954262}
   m_Layer: 5
   m_Name: MoveAwayClosestNode
   m_TagString: Untagged
@@ -340,7 +340,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 8.5533}
   m_SizeDelta: {x: 160, y: 64.8157}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1066819570062072488
+--- !u!114 &2433976557712954262
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -349,11 +349,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6290086046137204443}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d86497a5b61e4744c927364ea5379523, type: 3}
+  m_Script: {fileID: 11500000, guid: 43268587534273641ac19bb05984fb9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   headerText: {fileID: 4050287918490397133}
   draggableBody: {fileID: 6290086045451085351}
+  movementType: 2
   outputSocket: {fileID: 6278127011514429466}
 --- !u!1 &8966638480194106887
 GameObject:

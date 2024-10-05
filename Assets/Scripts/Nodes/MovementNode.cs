@@ -3,14 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoveTowardsClosestNode : Node
+public class MovementNode : Node
 {
+    public Friend.MovementType movementType;
     public SocketOutput outputSocket;
 
     public override void Setup()
     {
         Register(outputSocket);
-        SetHeader("move towards closest friend");
 
         FriendManager.instance.startSimulation.AddListener(CreateMovementMap);
     }
@@ -21,7 +21,7 @@ public class MoveTowardsClosestNode : Node
         Dictionary<Friend, Friend.MovementType> map = new Dictionary<Friend, Friend.MovementType>();
         foreach (Friend f in friends)
         {
-            map.Add(f, Friend.MovementType.TowardsClosest);
+            map.Add(f, movementType);
         }
         outputSocket.SetValue(map);
     }

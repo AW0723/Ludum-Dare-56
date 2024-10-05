@@ -22,12 +22,12 @@ public class Friend : MonoBehaviour
     {
         switch (currentMovement)
         {
+            case MovementType.Idle:
+                stepVector = Vector2.zero; break;
             case MovementType.TowardsClosest:
-                MoveTowardsClosest();
-                break;
+                MoveTowardsClosest(); break;
             case MovementType.AwayClosest:
-                MoveAwayClosest();
-                break;
+                MoveAwayClosest(); break;
         }
         transform.position = (Vector2)transform.position + (stepVector * Time.deltaTime);
     }
