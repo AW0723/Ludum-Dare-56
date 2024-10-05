@@ -8,9 +8,9 @@ public class BehaviorNodeEditor : NodeEditor
         base.StartEditor(graph);
 
         var ctx = new ContextMenuBuilder()
-            .Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
-            //.Add("move away", ()=> Graph.Create("Nodes/MoveAwayNode"))
-            .Add("combine position", () => Graph.Create("Nodes/CombineVectorNode"))
+            //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
+            .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayNode"))
+            .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
             .Build();
 
         SetContextMenu(ctx);
