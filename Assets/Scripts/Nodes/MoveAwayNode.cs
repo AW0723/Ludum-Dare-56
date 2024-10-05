@@ -1,28 +1,18 @@
-using RuntimeNodeEditor;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoveAwayNode : Node
+public class MoveAwayNode : MonoBehaviour
 {
-    public SocketOutput outputSocket;
-
-    public override void Setup()
+    // Start is called before the first frame update
+    void Start()
     {
-        Register(outputSocket);
-        SetHeader("move away from closest friend");
-
-        FriendManager.instance.startSimulation.AddListener(CreateMovementMap);
+        
     }
 
-    private void CreateMovementMap()
+    // Update is called once per frame
+    void Update()
     {
-        List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, Friend.MovementType> map = new Dictionary<Friend, Friend.MovementType>();
-        foreach (Friend f in friends)
-        {
-            map.Add(f, Friend.MovementType.AwayClosest);
-        }
-        outputSocket.SetValue(map);
+        
     }
 }
