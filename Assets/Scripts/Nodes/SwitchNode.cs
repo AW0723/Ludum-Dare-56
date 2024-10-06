@@ -17,9 +17,13 @@ public class SwitchNode : Node
     private IOutput booleanValue;
     private IOutput trueValue;
     private IOutput falseValue;
+    private NodeGraph nodeGraph;
 
     public override void Setup()
     {
+        // TODO: node shouldn't be referencing node graph? since node should be lower level
+        nodeGraph = GameObject.Find("NodeGraph").GetComponentInChildren<NodeGraph>();
+
         booleanInput.connectionType = ConnectionType.Single;
         trueInput.connectionType = ConnectionType.Single;
         falseInput.connectionType = ConnectionType.Single;
@@ -36,6 +40,7 @@ public class SwitchNode : Node
         dropdown.onValueChanged.AddListener(selected =>
         {
             OnConnectedValueUpdated();
+            UpdateSocketType();
         });
 
         OnConnectionEvent += OnConnection;
@@ -53,7 +58,18 @@ public class SwitchNode : Node
     {
         if (input == booleanInput) { booleanValue.ValueUpdated -= OnConnectedValueUpdated; booleanValue = null; }
         if (input == trueInput) { trueValue.ValueUpdated -= OnConnectedValueUpdated; trueValue = null; }
-        if (input == falseInput) {  falseValue.ValueUpdated -= OnConnectedValueUpdated; falseValue = null; }
+        if (input == falseInput) { falseValue.ValueUpdated -= OnConnectedValueUpdated; falseValue = null; }
+    }
+
+    private void UpdateSocketType()
+    {
+        trueInput.SetSocketType((SocketType)dropdown.value);
+        falseInput.SetSocketType((SocketType)dropdown.value);
+        switchOutput.SetSocketType((SocketType)dropdown.value);
+
+        if (trueInput != null) nodeGraph.Disconnect(trueInput);
+        if (falseInput != null) nodeGraph.Disconnect(falseInput);
+        if (switchOutput != null && switchOutput.connection != null) nodeGraph.Disconnect(switchOutput.connection);
     }
 
     private void OnConnectedValueUpdated()
@@ -89,7 +105,7 @@ public class SwitchNode : Node
         Dictionary<Friend, T> trueMap = trueValue.GetValue<Dictionary<Friend, T>>();
         Dictionary<Friend, T> falseMap = falseValue.GetValue<Dictionary<Friend, T>>();
 
-        if(boolMap == null || trueMap == null || falseMap == null)
+        if (boolMap == null || trueMap == null || falseMap == null)
         {
             return;
         }

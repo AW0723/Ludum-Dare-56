@@ -102,6 +102,8 @@ namespace RuntimeNodeEditor
 
         public void Connect(SocketInput input, SocketOutput output)
         {
+            if (input.socketType != output.socketType) return;
+
             var connection = new Connection(NewId(), input, output);
 
             input.Connect(connection);
