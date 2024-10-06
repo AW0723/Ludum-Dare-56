@@ -69,6 +69,14 @@ namespace RuntimeNodeEditor
             OnDisconnectEvent?.Invoke(input, output);
         }
 
+        public void ResetOutputs()
+        {
+            foreach(var output in Outputs)
+            {
+                output.SetValue(null, false);
+            }
+        }
+
         public virtual void OnSerialize(Serializer serializer)
         {
 

@@ -2,15 +2,21 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static BehaviorTypes;
 
 public class Friend : MonoBehaviour
 {
     public static float movementSpeed;
 
     public MovementType currentMovement;
-    public Signal signal = Signal.White;
+    public Signal signal
+    {
+        get => _signal;
+        set => SetSignal(value);
+    }
     public bool isSimulating;
 
+    [SerializeField] private Signal _signal;
     private Vector2 stepVector;
     private SpriteRenderer spriteRenderer;
 
@@ -55,7 +61,12 @@ public class Friend : MonoBehaviour
 
     private void RotateSignal()
     {
-        signal = GetNextEnum(signal);
+        SetSignal(GetNextEnum(_signal));
+    }
+
+    public void SetSignal(Signal signal)
+    {
+        _signal = signal;
         Color color = Color.white;
         switch (signal)
         {
@@ -63,7 +74,7 @@ public class Friend : MonoBehaviour
             case Signal.Green: color = Color.green; break;
             //case Signal.Blue: color = Color.blue; break;
             case Signal.Red: color = Color.red; break;
-            //case Signal.Yellow: color = Color.yellow; break;
+                //case Signal.Yellow: color = Color.yellow; break;
         }
         spriteRenderer.color = color;
     }
@@ -112,29 +123,16 @@ public class Friend : MonoBehaviour
         return closestFriend.transform.position - transform.position;
     }
 
+    public void CopyFrom(Friend f)
+    {
+        SetSignal(f.signal);
+    }
+
     public T GetNextEnum<T>(T val) where T : Enum
     {
         T[] arr = (T[])Enum.GetValues(val.GetType());
-        int i = System.Array.IndexOf(arr, val);
+        int i = Array.IndexOf(arr, val);
         int next = (i + 1) % arr.Length;
         return arr[next];
-    }
-
-    public enum MovementType
-    {
-        Idle,
-        TowardsClosest,
-        AwayClosest,
-        ClockwiseClosest,
-        CounterClockwiseClosest,
-    }
-
-    public enum Signal
-    {
-        White,
-        Green,
-        //Blue,
-        Red,
-        //Yellow,
     }
 }

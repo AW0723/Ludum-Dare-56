@@ -10,6 +10,12 @@ public class BehaviorNodeEditor : NodeEditor
         Events.OnGraphPointerClickEvent += OnGraphPointerClick;
         Events.OnNodePointerClickEvent += OnNodePointerClick;
         Events.OnConnectionPointerClickEvent += OnNodeConnectionPointerClick;
+        FriendManager.instance.resetSimulation.AddListener(OnResetSimulation);
+    }
+
+    private void OnResetSimulation()
+    {
+        Graph.ResetOutputs();
     }
 
     private void OnGraphPointerClick(PointerEventData eventData)
@@ -26,6 +32,7 @@ public class BehaviorNodeEditor : NodeEditor
             .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
             .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
             .Add("signal/current signal", () => Graph.Create("Nodes/CurrentSignalNode"))
+            .Add("signal/signal", () => Graph.Create("Nodes/SignalNode"))
             .Add("signal/signal is", () => Graph.Create("Nodes/SignalIsNode"))
             .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
             .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))

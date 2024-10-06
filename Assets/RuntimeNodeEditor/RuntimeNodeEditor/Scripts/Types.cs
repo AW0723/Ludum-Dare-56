@@ -17,6 +17,7 @@ namespace RuntimeNodeEditor
     public enum SocketType
     {
         Movement,
+        Signal,
         Boolean,
     }
 }

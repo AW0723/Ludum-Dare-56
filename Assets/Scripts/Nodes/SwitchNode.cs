@@ -31,11 +31,7 @@ public class SwitchNode : Node
 
         SetHeader("switch");
 
-        dropdown.AddOptions(new List<TMP_Dropdown.OptionData>
-        {
-            new TMP_Dropdown.OptionData(SocketType.Movement.ToString()),
-            new TMP_Dropdown.OptionData(SocketType.Boolean.ToString()),
-        });
+        dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<SocketType>());
 
         dropdown.onValueChanged.AddListener(selected =>
         {
@@ -76,7 +72,10 @@ public class SwitchNode : Node
         switch (socketType)
         {
             case SocketType.Movement:
-                CalculateAndSetSwitchOutput<Friend.MovementType>();
+                CalculateAndSetSwitchOutput<BehaviorTypes.MovementType>();
+                break;
+            case SocketType.Signal:
+                CalculateAndSetSwitchOutput<BehaviorTypes.Signal>();
                 break;
             case SocketType.Boolean:
                 CalculateAndSetSwitchOutput<bool>();

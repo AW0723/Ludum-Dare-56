@@ -19,7 +19,7 @@ public class CurrentSignalNode : Node
     private void CreateSignalMap()
     {
         List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, Friend.Signal> map = new Dictionary<Friend, Friend.Signal>();
+        Dictionary<Friend, BehaviorTypes.Signal> map = new Dictionary<Friend, BehaviorTypes.Signal>();
         foreach (Friend f in friends)
         {
             map.Add(f, f.signal);

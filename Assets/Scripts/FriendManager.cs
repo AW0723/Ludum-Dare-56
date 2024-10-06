@@ -8,15 +8,16 @@ public class FriendManager : MonoBehaviour
     public static FriendManager instance;
 
     public List<Friend> allFriends = new List<Friend>();
-    public Transform friendsParent;
+    public GameObject friendsParent;
     public GameObject startButton;
     public GameObject resetButton;
 
     public UnityEvent startSimulation;
+    public UnityEvent resetSimulation;
     public UnityEvent simulationUpdate;
 
     private bool runningSimulation;
-    private List<Vector2> initialPos = new List<Vector2>();
+    private GameObject friendsSnapshot;
 
     // Start is called before the first frame update
     void Start()
@@ -46,9 +47,11 @@ public class FriendManager : MonoBehaviour
     public void StartSimulation()
     {
         runningSimulation = true;
+        RecordFriendState();
 
         EnableFriendSimulation();
         startSimulation.Invoke();
+
         startButton.SetActive(false);
         resetButton.SetActive(true);
     }
@@ -56,32 +59,46 @@ public class FriendManager : MonoBehaviour
     public void ResetSimulation()
     {
         runningSimulation = false;
+        RestoreFriendState();
 
         DisableFriendSimulation();
+        resetSimulation.Invoke();
+
         resetButton.SetActive(false);
         startButton.SetActive(true);
-
-        for (int i = 0; i < allFriends.Count; i++)
-        {
-            allFriends[i].transform.position = initialPos[i];
-        }
     }
 
     private void OnLevelLoad()
     {
         Friend.movementSpeed = 1;
-        AddFriendsToList();
+        UpdateFriendsList(friendsParent.transform);
         DisableFriendSimulation();
-
-        foreach (Friend f in allFriends)
-        {
-            initialPos.Add(f.transform.position);
-        }
     }
 
-    public void AddFriendsToList()
+    private void RecordFriendState()
     {
-        friendsParent.GetComponentsInChildren(allFriends);
+        if (friendsSnapshot != null)
+        {
+            Destroy(friendsSnapshot);
+        }
+        friendsSnapshot = Instantiate(friendsParent);
+        friendsSnapshot.name = "Friends Snapshot";
+        friendsSnapshot.SetActive(false);
+    }
+
+    private void RestoreFriendState()
+    {
+        Destroy(friendsParent);
+        friendsParent = Instantiate(friendsSnapshot);
+        friendsParent.name = "Friends";
+        friendsParent.SetActive(true);
+        UpdateFriendsList(friendsParent.transform);
+    }
+
+    public void UpdateFriendsList(Transform parent)
+    {
+        allFriends.Clear();
+        parent.GetComponentsInChildren(allFriends);
     }
 
     public void DisableFriendSimulation()

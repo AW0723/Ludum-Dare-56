@@ -677,10 +677,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allFriends: []
-  friendsParent: {fileID: 1001260054}
+  friendsParent: {fileID: 1001260053}
   startButton: {fileID: 1068938876}
   resetButton: {fileID: 1246428588}
   startSimulation:
+    m_PersistentCalls:
+      m_Calls: []
+  resetSimulation:
     m_PersistentCalls:
       m_Calls: []
   simulationUpdate:

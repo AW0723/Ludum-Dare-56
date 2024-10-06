@@ -20,12 +20,7 @@ public class SignalIsNode : Node
 
         SetHeader("signal is");
 
-        dropdown.AddOptions(new List<TMP_Dropdown.OptionData>
-        {
-            new TMP_Dropdown.OptionData(Friend.Signal.White.ToString()),
-            new TMP_Dropdown.OptionData(Friend.Signal.Green.ToString()),
-            new TMP_Dropdown.OptionData(Friend.Signal.Red.ToString()),
-        });
+        dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
 
         OnConnectionEvent += OnConnection;
         OnDisconnectEvent += OnDisconnect;
@@ -45,13 +40,13 @@ public class SignalIsNode : Node
 
     private void OnConnectedValueUpdated()
     {
-        CalculateBoolMap((Friend.Signal)dropdown.value);
+        CalculateBoolMap((BehaviorTypes.Signal)dropdown.value);
     }
 
-    private void CalculateBoolMap(Friend.Signal signal)
+    private void CalculateBoolMap(BehaviorTypes.Signal signal)
     {
         Dictionary<Friend, bool> boolMap = new Dictionary<Friend, bool>();
-        Dictionary<Friend, Friend.Signal> signalMap = signalValue.GetValue<Dictionary<Friend, Friend.Signal>>();
+        Dictionary<Friend, BehaviorTypes.Signal> signalMap = signalValue.GetValue<Dictionary<Friend, BehaviorTypes.Signal>>();
         foreach (var keyVal in signalMap)
         {
             boolMap[keyVal.Key] = keyVal.Value == signal;

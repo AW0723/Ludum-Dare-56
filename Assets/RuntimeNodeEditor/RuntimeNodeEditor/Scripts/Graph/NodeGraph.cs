@@ -151,6 +151,14 @@ namespace RuntimeNodeEditor
                 .ForEach(conn => Disconnect(conn));
         }
 
+        public void ResetOutputs()
+        {
+            foreach (var node in nodes)
+            {
+                node.ResetOutputs();
+            }
+        }
+
         public void SaveFile(string path)
         {
             System.IO.File.WriteAllText(path, ExportJson());

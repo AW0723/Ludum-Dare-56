@@ -9,12 +9,15 @@ namespace RuntimeNodeEditor
         public  Connection  connection;
         private object      _value;
 
-        public void SetValue(object value)
+        public void SetValue(object value, bool invokeUpdate = true)
         {
             if (_value != value)
             {
                 _value = value;
-                ValueUpdated?.Invoke();
+                if (invokeUpdate)
+                {
+                    ValueUpdated?.Invoke();
+                }
             }
         }
 

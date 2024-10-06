@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MovementNode : Node
 {
-    public Friend.MovementType movementType;
+    public BehaviorTypes.MovementType movementType;
     public SocketOutput outputSocket;
 
     public override void Setup()
@@ -18,7 +18,7 @@ public class MovementNode : Node
     private void CreateMovementMap()
     {
         List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, Friend.MovementType> map = new Dictionary<Friend, Friend.MovementType>();
+        Dictionary<Friend, BehaviorTypes.MovementType> map = new Dictionary<Friend, BehaviorTypes.MovementType>();
         foreach (Friend f in friends)
         {
             map.Add(f, movementType);
