@@ -38,6 +38,11 @@ public class FriendManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
+    }
+
+    private void FixedUpdate()
+    {
         if (runningSimulation)
         {
             simulationUpdate.Invoke();

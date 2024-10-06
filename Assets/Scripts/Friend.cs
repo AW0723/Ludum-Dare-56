@@ -64,7 +64,7 @@ public class Friend : MonoBehaviour
         SetSignal(GetNextEnum(_signal));
     }
 
-    public void SetSignal(Signal signal)
+    private void SetSignal(Signal signal)
     {
         _signal = signal;
         Color color = Color.white;

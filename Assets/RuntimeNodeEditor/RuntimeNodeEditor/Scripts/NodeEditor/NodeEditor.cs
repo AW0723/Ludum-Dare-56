@@ -80,7 +80,7 @@ namespace RuntimeNodeEditor
             var graph = new GameObject("Graph");
             graph.transform.SetParent(parent.transform);
             var graphRect = graph.AddComponent<RectTransform>();
-            graphRect.sizeDelta = Vector2.one * 1000f;
+            graphRect.sizeDelta = Vector2.one * 5000f;
             graphRect.anchoredPosition = Vector2.zero; 
 
 

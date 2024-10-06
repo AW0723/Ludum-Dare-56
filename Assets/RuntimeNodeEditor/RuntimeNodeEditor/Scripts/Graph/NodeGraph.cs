@@ -21,7 +21,7 @@ namespace RuntimeNodeEditor
         public List<Connection>     connections;
 
         //  constants
-        private const float SCROLL_SPEED = 0.5f;
+        private const float SCROLL_SPEED = 0.3f;
 
         //  cache
         private SocketOutput        _currentDraggingSocket;
