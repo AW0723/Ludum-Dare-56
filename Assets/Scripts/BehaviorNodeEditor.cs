@@ -7,22 +7,12 @@ public class BehaviorNodeEditor : NodeEditor
     {
         base.StartEditor(graph);
 
-        var ctx = new ContextMenuBuilder()
-            //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
-            .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
-            .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
-            .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
-            .Add("detection/has friend in radius", ()=>Graph.Create("Nodes/HasFriendInRadiusNode"))
-            .Add("operation/switch", ()=>Graph.Create("Nodes/SwitchNode"))
-            .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
-            .Build();
-
-        SetContextMenu(ctx);
-
-        Events.OnGraphPointerClickEvent += OnClick;
+        Events.OnGraphPointerClickEvent += OnGraphPointerClick;
+        Events.OnNodePointerClickEvent += OnNodePointerClick;
+        Events.OnConnectionPointerClickEvent += OnNodeConnectionPointerClick;
     }
 
-    private void OnClick(PointerEventData eventData)
+    private void OnGraphPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
@@ -30,7 +20,69 @@ public class BehaviorNodeEditor : NodeEditor
         }
         if (eventData.button == PointerEventData.InputButton.Right)
         {
+            var ctx = new ContextMenuBuilder()
+            //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
+            .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
+            .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
+            .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
+            .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+            .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
+            .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
+            .Build();
+            SetContextMenu(ctx);
             DisplayContextMenu();
         }
+    }
+
+    private void OnNodePointerClick(Node node, PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            var ctx = new ContextMenuBuilder()
+                .Add("duplicate", () => DuplicateNode(node))
+                .Add("clear connections", () => ClearConnections(node))
+                .Add("delete", () => DeleteNode(node))
+                .Build();
+
+            SetContextMenu(ctx);
+            DisplayContextMenu();
+        }
+    }
+
+    private void OnNodeConnectionPointerClick(string connId, PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            var ctx = new ContextMenuBuilder()
+            .Add("clear connection", () => DisconnectConnection(connId))
+            .Build();
+
+            SetContextMenu(ctx);
+            DisplayContextMenu();
+        }
+    }
+
+    private void DuplicateNode(Node node)
+    {
+        Graph.Duplicate(node);
+        CloseContextMenu();
+    }
+
+    private void ClearConnections(Node node)
+    {
+        Graph.ClearConnectionsOf(node);
+        CloseContextMenu();
+    }
+
+    private void DeleteNode(Node node)
+    {
+        Graph.Delete(node);
+        CloseContextMenu();
+    }
+
+    private void DisconnectConnection(string line_id)
+    {
+        Graph.Disconnect(line_id);
+        CloseContextMenu();
     }
 }

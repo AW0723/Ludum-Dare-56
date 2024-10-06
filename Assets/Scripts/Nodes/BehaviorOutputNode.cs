@@ -18,12 +18,19 @@ public class BehaviorOutputNode : Node
         SetHeader("behavior");
 
         OnConnectionEvent += OnConnection;
+        OnDisconnectEvent += OnDisconnect;
     }
 
     public void OnConnection(SocketInput input, IOutput output)
     {
         movementMap = output;
         movementMap.ValueUpdated += UpdateFriendsMovement;
+    }
+
+    public void OnDisconnect(SocketInput input, IOutput output)
+    {
+        movementMap.ValueUpdated -= UpdateFriendsMovement;
+        movementMap = null;
     }
 
     private void UpdateFriendsMovement()
