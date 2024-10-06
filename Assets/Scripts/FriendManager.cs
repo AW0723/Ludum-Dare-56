@@ -47,7 +47,7 @@ public class FriendManager : MonoBehaviour
     {
         runningSimulation = true;
 
-        EnableFriends();
+        EnableFriendSimulation();
         startSimulation.Invoke();
         startButton.SetActive(false);
         resetButton.SetActive(true);
@@ -57,7 +57,7 @@ public class FriendManager : MonoBehaviour
     {
         runningSimulation = false;
 
-        DisableFriends();
+        DisableFriendSimulation();
         resetButton.SetActive(false);
         startButton.SetActive(true);
 
@@ -71,7 +71,7 @@ public class FriendManager : MonoBehaviour
     {
         Friend.movementSpeed = 1;
         AddFriendsToList();
-        DisableFriends();
+        DisableFriendSimulation();
 
         foreach (Friend f in allFriends)
         {
@@ -84,19 +84,19 @@ public class FriendManager : MonoBehaviour
         friendsParent.GetComponentsInChildren(allFriends);
     }
 
-    public void DisableFriends()
+    public void DisableFriendSimulation()
     {
         foreach (Friend friend in allFriends)
         {
-            friend.GetComponent<Friend>().enabled = false;
+            friend.GetComponent<Friend>().isSimulating = false;
         }
     }
 
-    public void EnableFriends()
+    public void EnableFriendSimulation()
     {
         foreach (Friend friend in allFriends)
         {
-            friend.GetComponent<Friend>().enabled = true;
+            friend.GetComponent<Friend>().isSimulating = true;
         }
     }
 }

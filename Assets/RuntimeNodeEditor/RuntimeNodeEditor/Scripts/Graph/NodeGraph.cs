@@ -20,6 +20,9 @@ namespace RuntimeNodeEditor
         public List<Node>           nodes;
         public List<Connection>     connections;
 
+        //  constants
+        private const float SCROLL_SPEED = 0.5f;
+
         //  cache
         private SocketOutput        _currentDraggingSocket;
         private Vector2             _pointerOffset;
@@ -356,7 +359,7 @@ namespace RuntimeNodeEditor
         {
             if (Mathf.Abs(eventData.scrollDelta.y) > float.Epsilon)
             {
-                _currentZoom    *= 1f + eventData.scrollDelta.y;
+                _currentZoom    *= 1f + eventData.scrollDelta.y * SCROLL_SPEED;
 	            _currentZoom    = Mathf.Clamp(_currentZoom, _minZoom, _maxZoom);
 	            _zoomCenterPos  = Utility.GetMousePosition();
 
