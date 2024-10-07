@@ -97,7 +97,7 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
                     .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
                     .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
-                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("detection/has fuzzy in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
                     .Build();
@@ -110,7 +110,7 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
                     .Add("color/current color", () => Graph.Create("Nodes/CurrentSignalNode"))
                     .Add("color/color is", () => Graph.Create("Nodes/SignalIsNode"))
-                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("detection/has fuzzy in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
                     .Build();
@@ -122,7 +122,7 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("color/current color", () => Graph.Create("Nodes/CurrentSignalNode"))
                     .Add("color/color", () => Graph.Create("Nodes/SignalNode"))
                     .Add("color/color is", () => Graph.Create("Nodes/SignalIsNode"))
-                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("detection/has fuzzy in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
                     .Build();
@@ -135,7 +135,7 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("color/current color", () => Graph.Create("Nodes/CurrentSignalNode"))
                     .Add("color/color", () => Graph.Create("Nodes/SignalNode"))
                     .Add("color/color is", () => Graph.Create("Nodes/SignalIsNode"))
-                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("detection/has fuzzy in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
                     .Add("graph/load", () => LoadGraphFromPath(_savePath))

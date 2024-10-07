@@ -133,7 +133,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4894729323736768476, guid: 5081664ca875270438f266179137a148, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.08
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 4894729323736768476, guid: 5081664ca875270438f266179137a148, type: 3}
       propertyPath: m_LocalPosition.y
@@ -652,7 +652,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1761481155042759993, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_text
-      value: 'Challenge Level!! Hint: fuzzies will need to change color.'
+      value: 'Challenge Level!! Triangles only need to be touched once. Hint: fuzzies
+        will need to change color and use color to mark its state.'
       objectReference: {fileID: 0}
     - target: {fileID: 1902770853168199444, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -664,19 +665,75 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2831261638338168485, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 663.6121
+      value: 729.7856
       objectReference: {fileID: 0}
     - target: {fileID: 2831261638338168485, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 114.4172
+      value: 144.3462
       objectReference: {fileID: 0}
     - target: {fileID: 2831261638338168485, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 350.77942
+      value: 383.8661
       objectReference: {fileID: 0}
     - target: {fileID: 2831261638338168485, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -78.84595
+      value: -93.810425
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -43.272
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -38.893
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0017089844
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109292640710276080, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2.2538
+      objectReference: {fileID: 0}
+    - target: {fileID: 3748008175830786938, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7721245244021487258, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_text
+      value: 'You''ve completed the game!!! Fuzzies will continue to evolve somehwere
+        on this planet.
+
+
+        Thanks a lot for playing :D'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7721245244021487258, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8429368250872941086, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1058.5309
+      objectReference: {fileID: 0}
+    - target: {fileID: 8429368250872941086, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 235.0563
+      objectReference: {fileID: 0}
+    - target: {fileID: 8429368250872941086, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -553.9733
+      objectReference: {fileID: 0}
+    - target: {fileID: 8429368250872941086, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -141.27515
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -963,7 +1020,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4894729323736768476, guid: 5081664ca875270438f266179137a148, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.7
+      value: -5.2799997
       objectReference: {fileID: 0}
     - target: {fileID: 4894729323736768476, guid: 5081664ca875270438f266179137a148, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1020,7 +1077,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.57
+      value: -3.1499999
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.y

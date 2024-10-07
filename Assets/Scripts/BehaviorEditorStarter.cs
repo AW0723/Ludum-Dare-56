@@ -11,7 +11,7 @@ public class BehaviorEditorStarter : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        editorHolderHolder.Top(Camera.main.pixelHeight / 2);
+        editorHolderHolder.Top(Camera.main.pixelHeight / 5 * 3);
         NodeGraph graph = behaviorEditor.CreateGraph<NodeGraph>(editorHolder, Color.gray, Color.yellow);
         behaviorEditor.StartEditor(graph, level);
     }
