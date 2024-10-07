@@ -4,15 +4,30 @@ using UnityEngine.EventSystems;
 
 public class BehaviorNodeEditor : NodeEditor
 {
+    private int level;
+    private string _savePath;
+
+    public void StartEditor(NodeGraph graph, int level)
+    {
+        this.level = level;
+        StartEditor(graph);
+    }
+
     public override void StartEditor(NodeGraph graph)
     {
         base.StartEditor(graph);
+
+        _savePath = Application.dataPath + "/Resources/LevelGraphs/BehaviorGraph.json";
+        string levelPath = Application.dataPath + "/Resources/LevelGraphs/Level" + level.ToString() + ".json";
+        LoadGraph(levelPath);
 
         Events.OnGraphPointerClickEvent += OnGraphPointerClick;
         Events.OnNodePointerClickEvent += OnNodePointerClick;
         Events.OnConnectionPointerClickEvent += OnNodeConnectionPointerClick;
         FriendManager.instance.resetSimulation.AddListener(OnResetSimulation);
         FriendManager.instance.startSimulation.AddListener(OnStartSimulation);
+
+        Graph.SetSize(Vector2.one * 5000);
     }
 
     private void OnResetSimulation()
@@ -26,6 +41,19 @@ public class BehaviorNodeEditor : NodeEditor
         DisableEditor();
     }
 
+    private void SaveGraph(string savePath)
+    {
+        CloseContextMenu();
+        Graph.SaveFile(savePath);
+    }
+
+    private void LoadGraph(string savePath)
+    {
+        CloseContextMenu();
+        Graph.Clear();
+        Graph.LoadFile(savePath);
+    }
+
     private void OnGraphPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left)
@@ -34,20 +62,41 @@ public class BehaviorNodeEditor : NodeEditor
         }
         if (eventData.button == PointerEventData.InputButton.Right)
         {
-            var ctx = new ContextMenuBuilder()
-            //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
-            .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
-            .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
-            .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
-            .Add("signal/current signal", () => Graph.Create("Nodes/CurrentSignalNode"))
-            .Add("signal/signal", () => Graph.Create("Nodes/SignalNode"))
-            .Add("signal/signal is", () => Graph.Create("Nodes/SignalIsNode"))
-            .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
-            .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
-            .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
-            .Build();
-            SetContextMenu(ctx);
-            DisplayContextMenu();
+            var ctx = GetLevelCreateNodeContextMenu(level);
+            if (ctx != null)
+            {
+                SetContextMenu(ctx);
+                DisplayContextMenu();
+            }
+        }
+    }
+
+    private ContextItemData GetLevelCreateNodeContextMenu(int level)
+    {
+        switch(level)
+        {
+            case 1:
+                return new ContextMenuBuilder()
+                    .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
+                    .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
+                    .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
+                    .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
+                    .Build();
+            default:
+                return new ContextMenuBuilder()
+                    //.Add("closest friend", () => Graph.Create("Nodes/ClosestFriendNode"))
+                    .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
+                    .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
+                    .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
+                    .Add("signal/current signal", () => Graph.Create("Nodes/CurrentSignalNode"))
+                    .Add("signal/signal", () => Graph.Create("Nodes/SignalNode"))
+                    .Add("signal/signal is", () => Graph.Create("Nodes/SignalIsNode"))
+                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
+                    .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
+                    .Add("graph/load", () => LoadGraph(_savePath))
+                    .Add("graph/save", () => SaveGraph(_savePath))
+                    .Build();
         }
     }
 

@@ -15,6 +15,8 @@ public class Friend : MonoBehaviour
         set => SetSignal(value);
     }
     public bool isSimulating;
+    // TODO: maybe this should be somewhere else?
+    public List<Sprite> fuzzySprites = new List<Sprite>();
 
     [SerializeField] private Signal _signal;
     private Vector2 stepVector;
@@ -67,16 +69,10 @@ public class Friend : MonoBehaviour
     private void SetSignal(Signal signal)
     {
         _signal = signal;
-        Color color = Color.white;
-        switch (signal)
-        {
-            case Signal.White: color = Color.white; break;
-            case Signal.Green: color = Color.green; break;
-            //case Signal.Blue: color = Color.blue; break;
-            case Signal.Red: color = Color.red; break;
-                //case Signal.Yellow: color = Color.yellow; break;
-        }
-        spriteRenderer.color = color;
+        Signal[] signalArr = (Signal[])Enum.GetValues(typeof(Signal));
+        int index = Array.IndexOf(signalArr, signal);
+        Sprite sprite = fuzzySprites[index];
+        spriteRenderer.sprite = sprite;
     }
 
     private Friend GetClosestFriend()

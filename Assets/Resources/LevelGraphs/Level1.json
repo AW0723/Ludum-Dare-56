@@ -1,0 +1,17 @@
+{
+    "nodes": [
+        {
+            "id": "1a54e6cc-300b-442b-8333-f589f1f0000b",
+            "values": [],
+            "posX": 219.0,
+            "posY": 31.5,
+            "path": "Nodes/BehaviorOutputNode",
+            "inputSocketIds": [
+                "52e4e6a8-fcb5-44e7-ae6d-74098c585ffe",
+                "e73d6ad1-873c-4ba8-90d3-e4fa5874254a"
+            ],
+            "outputSocketIds": []
+        }
+    ],
+    "connections": []
+}

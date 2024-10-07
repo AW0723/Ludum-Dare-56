@@ -133,11 +133,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.6099999
+      value: 2.11
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.04
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.z
@@ -741,17 +741,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 848679378}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 218078946}
-  m_Father: {fileID: 1309623573}
+  m_Father: {fileID: 1155102594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 194.1, y: -45}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -103.900055, y: -25}
   m_SizeDelta: {x: 179.731, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &848679380
@@ -858,7 +858,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &916474724
 RectTransform:
   m_ObjectHideFlags: 0
@@ -876,8 +876,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 177.00366, y: 645.8852}
-  m_SizeDelta: {x: 354.0053, y: 234.2235}
+  m_AnchoredPosition: {x: 195.02393, y: 630.63904}
+  m_SizeDelta: {x: 390.0532, y: 264.7255}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &916474725
 MonoBehaviour:
@@ -1083,6 +1083,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068938876}
   m_CullTransparentMesh: 1
+--- !u!1 &1155102593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1155102594}
+  m_Layer: 5
+  m_Name: Level Complete Container
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1155102594
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155102593}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1161946623}
+  - {fileID: 848679379}
+  m_Father: {fileID: 1309623573}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -11.75}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1161946622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1108,16 +1145,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161946622}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1309623573}
+  m_Father: {fileID: 1155102594}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -91, y: -45}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -389, y: -25}
   m_SizeDelta: {x: 357.0411, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1161946624
@@ -1501,9 +1538,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1161946623}
-  - {fileID: 848679379}
   - {fileID: 916474724}
+  - {fileID: 1155102594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1738,6 +1774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   editorHolder: {fileID: 1880860996}
   behaviorEditor: {fileID: 1399692774}
+  level: 1
 --- !u!4 &1651412745 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2282199410818232553, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
@@ -1974,7 +2011,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Welcome to '
+  m_text: 'Welcome to fuzzy simulator! You have the power to control the behavior
+    of fuzzies. The hexagon is where the fuzzies need to go.
+
+
+    The bottom is
+    your fuzzy behavior editor. You can right click to add a node and connect it
+    to the behavior output.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 45609f4d231664e06805979fb7296e31, type: 2}
   m_sharedMaterial: {fileID: 4950780700770063097, guid: 45609f4d231664e06805979fb7296e31, type: 2}
@@ -2001,8 +2044,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
-  m_fontSizeBase: 25
+  m_fontSize: 15
+  m_fontSizeBase: 15
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2168,11 +2211,11 @@ PrefabInstance:
       objectReference: {fileID: 519420031}
     - target: {fileID: 2282199410818232553, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.143
+      value: 5.54
       objectReference: {fileID: 0}
     - target: {fileID: 2282199410818232553, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.836
+      value: 3.47
       objectReference: {fileID: 0}
     - target: {fileID: 2282199410818232553, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2225,11 +2268,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.27
+      value: 8.8
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.65
+      value: 3.42
       objectReference: {fileID: 0}
     - target: {fileID: 785625149881493631, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
       propertyPath: m_LocalPosition.z

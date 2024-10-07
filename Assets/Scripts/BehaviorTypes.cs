@@ -17,7 +17,7 @@ public class BehaviorTypes
 
     public enum Signal
     {
-        White,
+        Black,
         Green,
         //Blue,
         Red,
