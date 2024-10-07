@@ -18,8 +18,8 @@ public class BehaviorNodeEditor : NodeEditor
         base.StartEditor(graph);
 
         _savePath = Application.dataPath + "/Resources/LevelGraphs/BehaviorGraph.json";
-        string levelPath = Application.dataPath + "/Resources/LevelGraphs/Level" + level.ToString() + ".json";
-        LoadGraph(levelPath);
+        string levelPath = "LevelGraphs/Level" + level.ToString();
+        LoadGraphFromResources(levelPath);
 
         Events.OnGraphPointerClickEvent += OnGraphPointerClick;
         Events.OnNodePointerClickEvent += OnNodePointerClick;
@@ -47,11 +47,18 @@ public class BehaviorNodeEditor : NodeEditor
         Graph.SaveFile(savePath);
     }
 
-    private void LoadGraph(string savePath)
+    private void LoadGraphFromPath(string savePath)
     {
         CloseContextMenu();
         Graph.Clear();
-        Graph.LoadFile(savePath);
+        Graph.LoadFileFromPath(savePath);
+    }
+
+    private void LoadGraphFromResources(string loadPath)
+    {
+        CloseContextMenu();
+        Graph.Clear();
+        Graph.LoadFileFromResources(loadPath);
     }
 
     private void OnGraphPointerClick(PointerEventData eventData)
@@ -95,7 +102,7 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
-                    .Add("graph/load", () => LoadGraph(_savePath))
+                    .Add("graph/load", () => LoadGraphFromPath(_savePath))
                     .Add("graph/save", () => SaveGraph(_savePath))
                     .Build();
         }

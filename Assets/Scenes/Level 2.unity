@@ -795,10 +795,10 @@ RectTransform:
   - {fileID: 2109529102}
   m_Father: {fileID: 1309623573}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 195.02393, y: 630.63904}
-  m_SizeDelta: {x: 390.0532, y: 264.7255}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 195.02393, y: -132.36096}
+  m_SizeDelta: {x: 390.0532, y: 264.72546}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &916474725
 MonoBehaviour:

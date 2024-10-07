@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,55 +9,55 @@ namespace RuntimeNodeEditor
 {
     public class NodeGraph : MonoBehaviour
     {
-        public RectTransform        GraphContainer  => _graphContainer;
+        public RectTransform GraphContainer => _graphContainer;
 
         //  scene references
-        public RectTransform        contextMenuContainer;
-        public RectTransform        nodeContainer;
-        public RectTransform        background;
+        public RectTransform contextMenuContainer;
+        public RectTransform nodeContainer;
+        public RectTransform background;
         public GraphPointerListener pointerListener;
-        public BezierCurveDrawer    drawer;
+        public BezierCurveDrawer drawer;
 
-        public List<Node>           nodes;
-        public List<Connection>     connections;
+        public List<Node> nodes;
+        public List<Connection> connections;
 
         //  constants
         private const float SCROLL_SPEED = 0.3f;
 
         //  cache
-        private SocketOutput        _currentDraggingSocket;
-        private Vector2             _pointerOffset;
-	    private Vector2             _localPointerPos;
-	    private Vector2             _duplicateOffset;
-        private Vector2             _zoomCenterPos;
-        private float               _currentZoom;
-        private float               _minZoom;
-        private float               _maxZoom;
-        private RectTransform       _nodeContainer;
-	    private RectTransform       _graphContainer;
+        private SocketOutput _currentDraggingSocket;
+        private Vector2 _pointerOffset;
+        private Vector2 _localPointerPos;
+        private Vector2 _duplicateOffset;
+        private Vector2 _zoomCenterPos;
+        private float _currentZoom;
+        private float _minZoom;
+        private float _maxZoom;
+        private RectTransform _nodeContainer;
+        private RectTransform _graphContainer;
 
-        private SignalSystem        _signalSystem;
+        private SignalSystem _signalSystem;
 
         public void Init(SignalSystem signalSystem, float minZoom, float maxZoom)
         {
-            _nodeContainer                              = nodeContainer;
-            _graphContainer                             = this.GetComponent<RectTransform>();
-	        _duplicateOffset                            = (Vector2.one * 10f);
-            nodes                                       = new List<Node>();
-	        connections                                 = new List<Connection>();
-            _signalSystem                               = signalSystem;
-            _currentZoom                                = 1f;
-            _minZoom                                    = minZoom;
-            _maxZoom                                    = maxZoom;
+            _nodeContainer = nodeContainer;
+            _graphContainer = this.GetComponent<RectTransform>();
+            _duplicateOffset = (Vector2.one * 10f);
+            nodes = new List<Node>();
+            connections = new List<Connection>();
+            _signalSystem = signalSystem;
+            _currentZoom = 1f;
+            _minZoom = minZoom;
+            _maxZoom = maxZoom;
 
-            _signalSystem.OnOutputSocketDragStartEvent    += OnOutputDragStarted;
-            _signalSystem.OnOutputSocketDragDropEvent     += OnOutputDragDroppedTo;
-            _signalSystem.OnInputSocketClickEvent         += OnInputSocketClicked;
-            _signalSystem.OnOutputSocketClickEvent        += OnOutputSocketClicked;
-            _signalSystem.OnNodePointerDownEvent          += OnNodePointerDown;
-            _signalSystem.OnNodePointerDragEvent          += OnNodePointerDrag;
-            _signalSystem.OnGraphPointerDragEvent         += OnGraphPointerDragged;
-            _signalSystem.OnGraphPointerScrollEvent       += OnGraphPointerScrolled;
+            _signalSystem.OnOutputSocketDragStartEvent += OnOutputDragStarted;
+            _signalSystem.OnOutputSocketDragDropEvent += OnOutputDragDroppedTo;
+            _signalSystem.OnInputSocketClickEvent += OnInputSocketClicked;
+            _signalSystem.OnOutputSocketClickEvent += OnOutputSocketClicked;
+            _signalSystem.OnNodePointerDownEvent += OnNodePointerDown;
+            _signalSystem.OnNodePointerDragEvent += OnNodePointerDrag;
+            _signalSystem.OnGraphPointerDragEvent += OnGraphPointerDragged;
+            _signalSystem.OnGraphPointerScrollEvent += OnGraphPointerScrolled;
 
             pointerListener.Init(_signalSystem);
             drawer.Init(_signalSystem);
@@ -69,15 +70,15 @@ namespace RuntimeNodeEditor
 
         public void Create(string prefabPath)
         {
-	        var mousePosition   = Utility.GetMousePosition();
-	        var pos             = Utility.GetLocalPointIn(nodeContainer, mousePosition);
-            
+            var mousePosition = Utility.GetMousePosition();
+            var pos = Utility.GetLocalPointIn(nodeContainer, mousePosition);
+
             Create(prefabPath, pos);
         }
 
         public void Create(string prefabPath, Vector2 pos)
         {
-            var node            = Utility.CreateNodePrefab<Node>(prefabPath, nodeContainer);
+            var node = Utility.CreateNodePrefab<Node>(prefabPath, nodeContainer);
             node.Init(_signalSystem, _signalSystem, pos, NewId(), prefabPath);
             node.Setup();
             nodes.Add(node);
@@ -90,15 +91,15 @@ namespace RuntimeNodeEditor
             Destroy(node.gameObject);
             nodes.Remove(node);
         }
-        
-	    public void Duplicate(Node node)
-	    {
-		    Serializer info = new Serializer();
-		    node.OnSerialize(info);
-		    Create(node.LoadPath, node.Position + _duplicateOffset);
-		    var newNode = nodes.Last();
-		    newNode.OnDeserialize(info);
-	    }
+
+        public void Duplicate(Node node)
+        {
+            Serializer info = new Serializer();
+            node.OnSerialize(info);
+            Create(node.LoadPath, node.Position + _duplicateOffset);
+            var newNode = nodes.Last();
+            newNode.OnDeserialize(info);
+        }
 
         public void Connect(SocketInput input, SocketOutput output)
         {
@@ -118,8 +119,8 @@ namespace RuntimeNodeEditor
 
         public void Disconnect(Connection conn)
         {
-            var input   = conn.input;
-            var output  = conn.output;
+            var input = conn.input;
+            var output = conn.output;
 
             drawer.Remove(conn.connId);
             input.OwnerNode.Disconnect(input, output);
@@ -136,7 +137,7 @@ namespace RuntimeNodeEditor
             var dcList = new List<Connection>(input.Connections);
             foreach (var conn in dcList)
             {
-                Disconnect(conn);   
+                Disconnect(conn);
             }
         }
 
@@ -166,44 +167,62 @@ namespace RuntimeNodeEditor
             System.IO.File.WriteAllText(path, ExportJson());
         }
 
-        public void LoadFile(string path)
+        public void LoadFileFromResources(string path)
         {
-            if (System.IO.File.Exists(path))
+            TextAsset textAsset = Resources.Load<TextAsset>(path);
+            if (textAsset != null)
             {
-                var file = System.IO.File.ReadAllText(path);
-                var graph = JsonUtility.FromJson<GraphData>(file);
-
-                foreach (var data in graph.nodes)
-                {
-                    LoadNode(data);
-                }
-
-                foreach (var node in nodes)
-                {
-                    var nodeData = graph.nodes.FirstOrDefault(data => data.id == node.ID);
-
-                    for (int i = 0; i < nodeData.inputSocketIds.Length; i++)
-                    {
-                        node.Inputs[i].socketId = nodeData.inputSocketIds[i];
-                    }
-
-                    for (int i = 0; i < nodeData.outputSocketIds.Length; i++)
-                    {
-                        node.Outputs[i].socketId = nodeData.outputSocketIds[i];
-                    }
-                }
-
-                foreach (var data in graph.connections)
-                {
-                    LoadConn(data);
-                }
-
-                drawer.UpdateDraw();
+                LoadFileFromJsonContent(textAsset.text);
             }
             else
             {
                 Debug.Log("Specified file not exist.");
             }
+        }
+
+        public void LoadFileFromPath(string path)
+        {
+            if (System.IO.File.Exists(path))
+            {
+                var file = System.IO.File.ReadAllText(path);
+                LoadFileFromJsonContent(file);
+            }
+            else
+            {
+                Debug.Log("Specified file not exist.");
+            }
+        }
+
+        public void LoadFileFromJsonContent(string jsonContent)
+        {
+            var graph = JsonUtility.FromJson<GraphData>(jsonContent);
+
+            foreach (var data in graph.nodes)
+            {
+                LoadNode(data);
+            }
+
+            foreach (var node in nodes)
+            {
+                var nodeData = graph.nodes.FirstOrDefault(data => data.id == node.ID);
+
+                for (int i = 0; i < nodeData.inputSocketIds.Length; i++)
+                {
+                    node.Inputs[i].socketId = nodeData.inputSocketIds[i];
+                }
+
+                for (int i = 0; i < nodeData.outputSocketIds.Length; i++)
+                {
+                    node.Outputs[i].socketId = nodeData.outputSocketIds[i];
+                }
+            }
+
+            foreach (var data in graph.connections)
+            {
+                LoadConn(data);
+            }
+
+            drawer.UpdateDraw();
         }
 
         public string ExportJson()
@@ -213,9 +232,9 @@ namespace RuntimeNodeEditor
 
         public GraphData Export()
         {
-            var graph       = new GraphData();
-            var nodeDatas   = new List<NodeData>();
-            var connDatas   = new List<ConnectionData>();
+            var graph = new GraphData();
+            var nodeDatas = new List<NodeData>();
+            var connDatas = new List<ConnectionData>();
 
             foreach (var node in nodes)
             {
@@ -305,7 +324,7 @@ namespace RuntimeNodeEditor
             // check if output connected to this target input already 
             if (_currentDraggingSocket.HasConnection() && target.HasConnection())
             {
-                if (target.Connections.Contains(_currentDraggingSocket.connection) )
+                if (target.Connections.Contains(_currentDraggingSocket.connection))
                 {
                     //  then do nothing
                     _currentDraggingSocket = null;
@@ -369,9 +388,9 @@ namespace RuntimeNodeEditor
         {
             if (Mathf.Abs(eventData.scrollDelta.y) > float.Epsilon)
             {
-                _currentZoom    *= 1f + eventData.scrollDelta.y * SCROLL_SPEED;
-	            _currentZoom    = Mathf.Clamp(_currentZoom, _minZoom, _maxZoom);
-	            _zoomCenterPos  = Utility.GetMousePosition();
+                _currentZoom *= 1f + eventData.scrollDelta.y * SCROLL_SPEED;
+                _currentZoom = Mathf.Clamp(_currentZoom, _minZoom, _maxZoom);
+                _zoomCenterPos = Utility.GetMousePosition();
 
                 Vector2 beforePointInContent;
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(_graphContainer, _zoomCenterPos, null, out beforePointInContent);
@@ -446,7 +465,7 @@ namespace RuntimeNodeEditor
         private void LoadNode(NodeData data)
         {
             var node = Utility.CreateNodePrefab<Node>(data.path, nodeContainer);
-            var pos  = new Vector2(data.posX, data.posY);
+            var pos = new Vector2(data.posX, data.posY);
             node.Init(_signalSystem, _signalSystem, pos, data.id, data.path);
             node.Setup();
             nodes.Add(node);

@@ -59,7 +59,7 @@ namespace RuntimeNodeEditor.Examples
         {
             CloseContextMenu();
             Graph.Clear();
-            Graph.LoadFile(savePath);
+            Graph.LoadFileFromPath(savePath);
         }
 
         private void OnNodePointerClick(Node node, PointerEventData eventData)
