@@ -1,7 +1,4 @@
 using RuntimeNodeEditor;
-using RuntimeNodeEditor.Examples;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BehaviorEditorStarter : MonoBehaviour

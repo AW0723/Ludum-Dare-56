@@ -1,4 +1,5 @@
 using RuntimeNodeEditor;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class BehaviorNodeEditor : NodeEditor
