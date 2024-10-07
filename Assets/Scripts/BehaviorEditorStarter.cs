@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class BehaviorEditorStarter : MonoBehaviour
 {
+    public RectTransform editorHolderHolder;
     public RectTransform editorHolder;
     public BehaviorNodeEditor behaviorEditor;
     public int level;
@@ -10,6 +11,7 @@ public class BehaviorEditorStarter : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        editorHolderHolder.Top(Camera.main.pixelHeight / 2);
         NodeGraph graph = behaviorEditor.CreateGraph<NodeGraph>(editorHolder, Color.gray, Color.yellow);
         behaviorEditor.StartEditor(graph, level);
     }

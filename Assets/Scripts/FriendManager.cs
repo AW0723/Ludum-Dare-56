@@ -19,8 +19,7 @@ public class FriendManager : MonoBehaviour
     private bool runningSimulation;
     private GameObject friendsSnapshot;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         if (instance != null && instance != this)
         {
@@ -31,7 +30,11 @@ public class FriendManager : MonoBehaviour
         {
             instance = this;
         }
+    }
 
+    // Start is called before the first frame update
+    void Start()
+    {
         OnLevelLoad();
     }
 

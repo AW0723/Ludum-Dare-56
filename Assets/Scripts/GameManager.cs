@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public GameObject targetsParent;
-    public GameObject levelCompleteUI;
+    public GameObject levelCompleteText;
+    public GameObject nextLevelButton;
 
     private List<Target> allTargets = new List<Target>();
 
@@ -14,25 +15,39 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         AddTargetsToList(targetsParent.transform);
-        levelCompleteUI.SetActive(false);
+        levelCompleteText.SetActive(false);
+        nextLevelButton.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(AllTargetsFilled())
+        if (AllTargetsFilled())
         {
-            levelCompleteUI.SetActive(true);
+            if (HasNextScene())
+            {
+                levelCompleteText.SetActive(true);
+                nextLevelButton.SetActive(true);
+            }
+            else
+            {
+                levelCompleteText.SetActive(true);
+            }
         }
     }
 
     public void LoadNextLevel()
     {
         int nextScene = SceneManager.GetActiveScene().buildIndex + 1;
-        if(SceneManager.sceneCount > nextScene )
+        if (HasNextScene())
         {
             SceneManager.LoadScene(nextScene);
         }
+    }
+
+    private bool HasNextScene()
+    {
+        return SceneManager.GetActiveScene().buildIndex < SceneManager.sceneCountInBuildSettings - 1;
     }
 
     public bool AllTargetsFilled()

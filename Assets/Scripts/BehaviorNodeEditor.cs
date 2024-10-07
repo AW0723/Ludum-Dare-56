@@ -76,6 +76,7 @@ public class BehaviorNodeEditor : NodeEditor
         switch(level)
         {
             case 1:
+            case 2:
                 return new ContextMenuBuilder()
                     .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
                     .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
