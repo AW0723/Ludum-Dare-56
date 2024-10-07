@@ -675,6 +675,14 @@ PrefabInstance:
       value: Fuzzies have evolved and they can now detect another fuzzy in a given
         range!
       objectReference: {fileID: 0}
+    - target: {fileID: 1902770853168199444, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 734112609}
+    - target: {fileID: 1902770853168199444, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadNextLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 2831261638338168485, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
       propertyPath: m_SizeDelta.x
       value: 663.6121

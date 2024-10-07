@@ -102,11 +102,25 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
                     .Build();
             case 6:
+            case 7:
+            case 8:
                 return new ContextMenuBuilder()
                     .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
                     .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
                     .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
                     .Add("color/current color", () => Graph.Create("Nodes/CurrentSignalNode"))
+                    .Add("color/color is", () => Graph.Create("Nodes/SignalIsNode"))
+                    .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
+                    .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))
+                    .Add("output/behavior", () => Graph.Create("Nodes/BehaviorOutputNode"))
+                    .Build();
+            case 9:
+                return new ContextMenuBuilder()
+                    .Add("movement/move away", () => Graph.Create("Nodes/MoveAwayClosestNode"))
+                    .Add("movement/move towards", () => Graph.Create("Nodes/MoveTowardsClosestNode"))
+                    .Add("movement/idle", () => Graph.Create("Nodes/IdleNode"))
+                    .Add("color/current color", () => Graph.Create("Nodes/CurrentSignalNode"))
+                    .Add("color/color", () => Graph.Create("Nodes/SignalNode"))
                     .Add("color/color is", () => Graph.Create("Nodes/SignalIsNode"))
                     .Add("detection/has friend in radius", () => Graph.Create("Nodes/HasFriendInRadiusNode"))
                     .Add("operation/switch", () => Graph.Create("Nodes/SwitchNode"))

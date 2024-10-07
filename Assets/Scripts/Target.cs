@@ -17,6 +17,7 @@ public class Target : MonoBehaviour
     void Start()
     {
         targetText.text = targetCount.ToString();
+        FriendManager.instance.resetSimulation.AddListener(ResetState);
     }
 
     // Update is called once per frame
@@ -25,13 +26,19 @@ public class Target : MonoBehaviour
 
     }
 
+    private void ResetState()
+    {
+        isFilled = false;
+        UpdateText();
+    }
+
     public bool IsFilled()
     {
         if (targetType == TargetType.Once && isFilled)
         {
             return true;
         }
-        else if (targetType == TargetType.Stay && friends.Count == targetCount)
+        else if (targetType == TargetType.Stay && friends.Count >= targetCount)
         {
             return true;
         }
@@ -44,7 +51,7 @@ public class Target : MonoBehaviour
         {
             friends.Add(f);
             UpdateText();
-            if (friends.Count == targetCount)
+            if (friends.Count >= targetCount)
             {
                 isFilled = true;
             }
@@ -66,7 +73,7 @@ public class Target : MonoBehaviour
         {
             return;
         }
-        targetText.text = (targetCount - friends.Count).ToString();
+        targetText.text = Mathf.Max(0, targetCount - friends.Count).ToString();
     }
 
     public enum TargetType

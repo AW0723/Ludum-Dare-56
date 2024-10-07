@@ -115,7 +115,7 @@ GameObject:
   - component: {fileID: 3088991589521541814}
   - component: {fileID: 4729628843672526730}
   m_Layer: 0
-  m_Name: Target Outline
+  m_Name: Hex Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
