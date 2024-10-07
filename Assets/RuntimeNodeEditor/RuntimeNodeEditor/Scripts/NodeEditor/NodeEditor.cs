@@ -16,6 +16,7 @@ namespace RuntimeNodeEditor
         private ContextMenu             _contextMenu;
         private ContextItemData         _contextMenuData;
         private SignalSystem            _signalSystem;
+        private GameObject              _editorMask;
 
         public virtual void StartEditor(NodeGraph graph)
         {
@@ -49,6 +50,16 @@ namespace RuntimeNodeEditor
             _contextMenuData = ctx;
         }
 
+        public void DisableEditor()
+        {
+            _editorMask.SetActive(true);
+        }
+
+        public void EnableEditor()
+        {
+            _editorMask.SetActive(false);
+        }
+
         //  create graph in scene
         public TGraphComponent CreateGraph<TGraphComponent>(RectTransform holder) where TGraphComponent : NodeGraph
         {
@@ -63,6 +74,16 @@ namespace RuntimeNodeEditor
             parent.AddComponent<RectTransform>().Stretch();
             parent.AddComponent<Image>();
             parent.AddComponent<Mask>();
+
+            // TODO: should this be here?
+            // Create disable editor mask
+            var editorMask = new GameObject("EditorMask");
+            editorMask.transform.SetParent(holder);
+            editorMask.AddComponent<RectTransform>().Stretch();
+            // TODO: remove hard code
+            editorMask.AddComponent<Image>().color = new Color(0.4f, 0.4f, 0.4f, 0.6f);
+            editorMask.SetActive(false);
+            _editorMask = editorMask;
             
             //      - add background child, stretch
             var bg = new GameObject("Background");

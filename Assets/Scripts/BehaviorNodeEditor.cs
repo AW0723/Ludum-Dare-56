@@ -12,11 +12,18 @@ public class BehaviorNodeEditor : NodeEditor
         Events.OnNodePointerClickEvent += OnNodePointerClick;
         Events.OnConnectionPointerClickEvent += OnNodeConnectionPointerClick;
         FriendManager.instance.resetSimulation.AddListener(OnResetSimulation);
+        FriendManager.instance.startSimulation.AddListener(OnStartSimulation);
     }
 
     private void OnResetSimulation()
     {
         Graph.ResetOutputs();
+        EnableEditor();
+    }
+
+    private void OnStartSimulation()
+    {
+        DisableEditor();
     }
 
     private void OnGraphPointerClick(PointerEventData eventData)
