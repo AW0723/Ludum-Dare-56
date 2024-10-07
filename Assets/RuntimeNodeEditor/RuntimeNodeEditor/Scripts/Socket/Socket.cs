@@ -30,7 +30,7 @@ namespace RuntimeNodeEditor
             switch(socketType)
             {
                 case SocketType.Movement: colorHex = "#80E02F"; break;
-                case SocketType.Signal: colorHex = "#FFD600"; break;
+                case SocketType.Color: colorHex = "#FFD600"; break;
                 case SocketType.Boolean: colorHex = "#FF79B9"; break;
             }
             ColorUtility.TryParseHtmlString(colorHex, out Color color);

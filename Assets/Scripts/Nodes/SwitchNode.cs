@@ -90,7 +90,7 @@ public class SwitchNode : Node
             case SocketType.Movement:
                 CalculateAndSetSwitchOutput<BehaviorTypes.MovementType>();
                 break;
-            case SocketType.Signal:
+            case SocketType.Color:
                 CalculateAndSetSwitchOutput<BehaviorTypes.Signal>();
                 break;
             case SocketType.Boolean:

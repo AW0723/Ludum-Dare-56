@@ -13,7 +13,7 @@ public class SignalNode : Node
     {
         Register(outputSocket);
 
-        SetHeader("signal");
+        SetHeader("color");
 
         dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
 

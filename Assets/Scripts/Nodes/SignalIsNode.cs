@@ -18,7 +18,7 @@ public class SignalIsNode : Node
         Register(signalInput);
         Register(boolOutput);
 
-        SetHeader("signal is");
+        SetHeader("color is");
 
         dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
 

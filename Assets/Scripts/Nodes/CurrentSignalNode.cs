@@ -11,7 +11,7 @@ public class CurrentSignalNode : Node
     public override void Setup()
     {
         Register(outputSocket);
-        SetHeader("current signal");
+        SetHeader("current color");
 
         FriendManager.instance.simulationUpdate.AddListener(CreateSignalMap);
     }

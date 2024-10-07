@@ -10,7 +10,7 @@ public class HasFriendInRadiusNode : Node
     public override void Setup()
     {
         Register(outputSocket);
-        SetHeader("has friend in radius");
+        SetHeader("has fuzzy in radius");
 
         radiusField.text = "1";
         radiusField.contentType = TMP_InputField.ContentType.IntegerNumber;
