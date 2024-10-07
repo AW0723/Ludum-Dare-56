@@ -6,9 +6,11 @@ using UnityEngine.Events;
 
 public class Target : MonoBehaviour
 {
+    public TargetType targetType;
     public int targetCount;
     public TMP_Text targetText;
 
+    private bool isFilled;
     private List<Friend> friends = new List<Friend>();
 
     // Start is called before the first frame update
@@ -25,7 +27,15 @@ public class Target : MonoBehaviour
 
     public bool IsFilled()
     {
-        return friends.Count == targetCount;
+        if (targetType == TargetType.Once && isFilled)
+        {
+            return true;
+        }
+        else if (targetType == TargetType.Stay && friends.Count == targetCount)
+        {
+            return true;
+        }
+        return false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -34,6 +44,10 @@ public class Target : MonoBehaviour
         {
             friends.Add(f);
             UpdateText();
+            if (friends.Count == targetCount)
+            {
+                isFilled = true;
+            }
         }
     }
 
@@ -48,6 +62,16 @@ public class Target : MonoBehaviour
 
     private void UpdateText()
     {
+        if (targetType == TargetType.Once && isFilled)
+        {
+            return;
+        }
         targetText.text = (targetCount - friends.Count).ToString();
+    }
+
+    public enum TargetType
+    {
+        Stay,
+        Once,
     }
 }

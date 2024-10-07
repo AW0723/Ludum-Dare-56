@@ -1,0 +1,35 @@
+{
+    "nodes": [
+        {
+            "id": "a368e8eb-98f7-4a1a-bfec-60e7fe1aefab",
+            "values": [],
+            "posX": -445.2828674316406,
+            "posY": 62.45281982421875,
+            "path": "Nodes/CurrentSignalNode",
+            "inputSocketIds": [],
+            "outputSocketIds": [
+                "28a143fc-0a80-4312-85d6-ca1519749008"
+            ]
+        },
+        {
+            "id": "373adf0e-f144-4bc0-a2fe-d72a239e11ee",
+            "values": [],
+            "posX": -191.69793701171876,
+            "posY": 66.981201171875,
+            "path": "Nodes/SignalIsNode",
+            "inputSocketIds": [
+                "ea72784c-6f3b-43ba-bdb7-5d1d2cc04db5"
+            ],
+            "outputSocketIds": [
+                "617f3857-1537-48f7-aa19-eb7d80820874"
+            ]
+        }
+    ],
+    "connections": [
+        {
+            "id": "8e47365c-8f31-4385-8d81-cb8622ec0343",
+            "outputSocketId": "28a143fc-0a80-4312-85d6-ca1519749008",
+            "inputSocketId": "ea72784c-6f3b-43ba-bdb7-5d1d2cc04db5"
+        }
+    ]
+}

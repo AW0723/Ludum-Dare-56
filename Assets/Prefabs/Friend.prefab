@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: c203fac4e864ce542b4db4ca8b49e9e6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -103,7 +103,7 @@ MonoBehaviour:
   isSimulating: 0
   fuzzySprites:
   - {fileID: 21300000, guid: c203fac4e864ce542b4db4ca8b49e9e6, type: 3}
-  - {fileID: 21300000, guid: 028ac66f4d32f224e97f691d9bcc8a43, type: 3}
+  - {fileID: 21300000, guid: b021be2ef580a1d48bae994d20f73399, type: 3}
   - {fileID: 21300000, guid: 79ac5e1172f7435478e500481e1eb36b, type: 3}
   _signal: 0
 --- !u!58 &3387435615530826772

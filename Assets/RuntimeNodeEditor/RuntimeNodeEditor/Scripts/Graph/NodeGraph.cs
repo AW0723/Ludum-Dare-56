@@ -408,7 +408,7 @@ namespace RuntimeNodeEditor
 
         protected virtual void OnGraphPointerDragged(PointerEventData eventData)
         {
-            if (eventData.button == PointerEventData.InputButton.Middle)
+            if (eventData.button == PointerEventData.InputButton.Left)
             {
                 _graphContainer.localPosition += new Vector3(eventData.delta.x, eventData.delta.y);
             }
