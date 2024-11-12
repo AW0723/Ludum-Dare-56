@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using static BehaviorTypes;
 
 public class CurrentSignalNode : Node
 {
@@ -13,17 +14,11 @@ public class CurrentSignalNode : Node
         Register(outputSocket);
         SetHeader("current color");
 
-        FriendManager.instance.simulationUpdate.AddListener(CreateSignalMap);
+        FuzzyManager.instance.simulationUpdate.AddListener(SetupSignal);
     }
 
-    private void CreateSignalMap()
+    private void SetupSignal(Fuzzy f)
     {
-        List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, BehaviorTypes.Signal> map = new Dictionary<Friend, BehaviorTypes.Signal>();
-        foreach (Friend f in friends)
-        {
-            map.Add(f, f.signal);
-        }
-        outputSocket.SetValue(map);
+        outputSocket.SetValue(new FlowData<Signal>(f, f.signal));
     }
 }

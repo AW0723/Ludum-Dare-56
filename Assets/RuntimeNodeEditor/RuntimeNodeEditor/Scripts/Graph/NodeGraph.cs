@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Xml;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -68,21 +69,24 @@ namespace RuntimeNodeEditor
             _graphContainer.sizeDelta = size;
         }
 
-        public void Create(string prefabPath)
+        public Node Create(string prefabPath)
         {
             var mousePosition = Utility.GetMousePosition();
             var pos = Utility.GetLocalPointIn(nodeContainer, mousePosition);
 
-            Create(prefabPath, pos);
+            return Create(prefabPath, pos);
         }
 
-        public void Create(string prefabPath, Vector2 pos)
+        public Node Create(string prefabPath, Vector2 pos)
         {
             var node = Utility.CreateNodePrefab<Node>(prefabPath, nodeContainer);
+
             node.Init(_signalSystem, _signalSystem, pos, NewId(), prefabPath);
             node.Setup();
             nodes.Add(node);
             HandleSocketRegister(node);
+
+            return node;
         }
 
         public void Delete(Node node)

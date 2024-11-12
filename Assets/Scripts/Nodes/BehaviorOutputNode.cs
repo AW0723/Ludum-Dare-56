@@ -2,14 +2,15 @@ using RuntimeNodeEditor;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static BehaviorTypes;
 
 public class BehaviorOutputNode : Node
 {
     public SocketInput movementInput;
     public SocketInput signalInput;
 
-    private IOutput movementMap;
-    private IOutput signalMap;
+    private IOutput movementValue;
+    private IOutput signalValue;
 
     public override void Setup()
     {
@@ -27,41 +28,33 @@ public class BehaviorOutputNode : Node
 
     public void OnConnection(SocketInput input, IOutput output)
     {
-        if (input == movementInput) { movementMap = output; movementMap.ValueUpdated += UpdateFriendsMovement; }
-        if (input == signalInput) { signalMap = output; signalMap.ValueUpdated += UpdateFriendsSignal; }
+        if (input == movementInput) { movementValue = output; movementValue.ValueUpdated += UpdateFuzziesMovement; }
+        if (input == signalInput) { signalValue = output; signalValue.ValueUpdated += UpdateFuzziesSignal; }
     }
 
     public void OnDisconnect(SocketInput input, IOutput output)
     {
-        if (input == movementInput) { movementMap.ValueUpdated -= UpdateFriendsMovement; movementMap = null; }
-        if (input == signalInput) { signalMap.ValueUpdated -= UpdateFriendsSignal; signalMap = null; }
+        if (input == movementInput) { movementValue.ValueUpdated -= UpdateFuzziesMovement; movementValue = null; }
+        if (input == signalInput) { signalValue.ValueUpdated -= UpdateFuzziesSignal; signalValue = null; }
     }
 
-    private void UpdateFriendsMovement()
+    private void UpdateFuzziesMovement()
     {
-        if (movementMap == null) return;
+        if (movementValue == null) return;
 
-        Dictionary<Friend, BehaviorTypes.MovementType> map;
-        map = movementMap.GetValue<Dictionary<Friend, BehaviorTypes.MovementType>>();
-        if (map == null) return;
+        FlowData<MovementType> flowData = movementValue.GetValue<FlowData<MovementType>>();
+        if (flowData == null) return;
 
-        foreach (Friend f in FriendManager.instance.allFriends)
-        {
-            f.currentMovement = map[f];
-        }
+        flowData.fuzzy.currentMovement = flowData.data;
     }
 
-    private void UpdateFriendsSignal()
+    private void UpdateFuzziesSignal()
     {
-        if (signalMap == null) return;
+        if (signalValue == null) return;
 
-        Dictionary<Friend, BehaviorTypes.Signal> map;
-        map = signalMap.GetValue<Dictionary<Friend, BehaviorTypes.Signal>>();
-        if (map == null) return;
+        FlowData<Signal> flowData = signalValue.GetValue<FlowData<Signal>>();
+        if (flowData == null) return;
 
-        foreach (Friend f in FriendManager.instance.allFriends)
-        {
-            f.signal = map[f];
-        }
+        flowData.fuzzy.signal = flowData.data;
     }
 }

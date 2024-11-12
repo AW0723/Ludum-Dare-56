@@ -101,20 +101,18 @@ public class SwitchNode : Node
 
     private void CalculateAndSetSwitchOutput<T>()
     {
-        Dictionary<Friend, bool> boolMap = booleanValue.GetValue<Dictionary<Friend, bool>>();
-        Dictionary<Friend, T> trueMap = trueValue.GetValue<Dictionary<Friend, T>>();
-        Dictionary<Friend, T> falseMap = falseValue.GetValue<Dictionary<Friend, T>>();
+        // TODO: create a class instead?
+        FlowData<bool> boolFlowData = booleanValue.GetValue<FlowData<bool>>();
+        FlowData<T> trueFlowData = trueValue.GetValue<FlowData<T>>();
+        FlowData<T> falseFlowData = falseValue.GetValue<FlowData<T>>();
 
-        if (boolMap == null || trueMap == null || falseMap == null)
+        if (boolFlowData == null || trueFlowData == null || falseFlowData == null)
         {
             return;
         }
 
-        Dictionary<Friend, T> resultMap = new Dictionary<Friend, T>();
-        foreach (KeyValuePair<Friend, bool> entry in boolMap)
-        {
-            resultMap[entry.Key] = entry.Value ? trueMap[entry.Key] : falseMap[entry.Key];
-        }
-        switchOutput.SetValue(resultMap);
+        // TODO: check fuzzies are the same?
+        T switchValue = boolFlowData.data ? trueFlowData.data : falseFlowData.data;
+        switchOutput.SetValue(new FlowData<T>(boolFlowData.fuzzy, switchValue));
     }
 }

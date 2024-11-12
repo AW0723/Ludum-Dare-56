@@ -15,17 +15,13 @@ public class HasFriendInRadiusNode : Node
         radiusField.text = "1";
         radiusField.contentType = TMP_InputField.ContentType.IntegerNumber;
 
-        FriendManager.instance.simulationUpdate.AddListener(CreateBooleanMap);
+        FuzzyManager.instance.simulationUpdate.AddListener(SetupBoolean);
     }
 
-    private void CreateBooleanMap()
+    private void SetupBoolean(Fuzzy f)
     {
-        List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, bool> map = new Dictionary<Friend, bool>();
-        foreach (Friend f in friends)
-        {
-            map.Add(f, f.HasFriendWithinRadius(int.Parse(radiusField.text)));
-        }
-        outputSocket.SetValue(map);
+        int radius = int.Parse(radiusField.text);
+        bool hasFuzzyWithinRadius = f.HasFuzzyWithinRadius(radius);
+        outputSocket.SetValue(new FlowData<bool>(f, hasFuzzyWithinRadius));
     }
 }

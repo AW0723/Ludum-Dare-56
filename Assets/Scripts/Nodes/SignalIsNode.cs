@@ -1,8 +1,6 @@
 using RuntimeNodeEditor;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using UnityEngine;
+using static BehaviorTypes;
 public class SignalIsNode : Node
 {
     public TMP_Dropdown dropdown;
@@ -20,7 +18,7 @@ public class SignalIsNode : Node
 
         SetHeader("color is");
 
-        dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
+        dropdown.AddOptions(GetDropdownOptions<Signal>());
 
         OnConnectionEvent += OnConnection;
         OnDisconnectEvent += OnDisconnect;
@@ -40,17 +38,13 @@ public class SignalIsNode : Node
 
     private void OnConnectedValueUpdated()
     {
-        CalculateBoolMap((BehaviorTypes.Signal)dropdown.value);
+        CalculateBoolValue((Signal)dropdown.value);
     }
 
-    private void CalculateBoolMap(BehaviorTypes.Signal signal)
+    private void CalculateBoolValue(Signal selectedSignal)
     {
-        Dictionary<Friend, bool> boolMap = new Dictionary<Friend, bool>();
-        Dictionary<Friend, BehaviorTypes.Signal> signalMap = signalValue.GetValue<Dictionary<Friend, BehaviorTypes.Signal>>();
-        foreach (var keyVal in signalMap)
-        {
-            boolMap[keyVal.Key] = keyVal.Value == signal;
-        }
-        boolOutput.SetValue(boolMap);
+        FlowData<Signal> flowData = signalValue.GetValue<FlowData<Signal>>();
+        bool isSignal = flowData.data == selectedSignal;
+        boolOutput.SetValue(new FlowData<bool>(flowData.fuzzy, isSignal));
     }
 }

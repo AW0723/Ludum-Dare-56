@@ -11,13 +11,13 @@ public class Target : MonoBehaviour
     public TMP_Text targetText;
 
     private bool isFilled;
-    private List<Friend> friends = new List<Friend>();
+    private List<Fuzzy> friends = new List<Fuzzy>();
 
     // Start is called before the first frame update
     void Start()
     {
         targetText.text = targetCount.ToString();
-        FriendManager.instance.resetSimulation.AddListener(ResetState);
+        FuzzyManager.instance.resetSimulation.AddListener(ResetState);
     }
 
     // Update is called once per frame
@@ -47,7 +47,7 @@ public class Target : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.TryGetComponent(out Friend f))
+        if (collision.gameObject.TryGetComponent(out Fuzzy f))
         {
             friends.Add(f);
             UpdateText();
@@ -60,7 +60,7 @@ public class Target : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.TryGetComponent(out Friend f))
+        if (collision.gameObject.TryGetComponent(out Fuzzy f))
         {
             friends.Remove(f);
             UpdateText();

@@ -17,17 +17,13 @@ public class SignalNode : Node
 
         dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
 
-        FriendManager.instance.startSimulation.AddListener(CreateSignalMap);
+        FuzzyManager.instance.startSimulation.AddListener(SetupSignal);
     }
 
-    private void CreateSignalMap()
+    private void SetupSignal(Fuzzy f)
     {
-        List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, BehaviorTypes.Signal> map = new Dictionary<Friend, BehaviorTypes.Signal>();
-        foreach (Friend f in friends)
-        {
-            map.Add(f, (BehaviorTypes.Signal)dropdown.value);
-        }
-        outputSocket.SetValue(map);
+        BehaviorTypes.Signal selectedSignal = (BehaviorTypes.Signal)dropdown.value;
+        FlowData<BehaviorTypes.Signal> flowData = new FlowData<BehaviorTypes.Signal>(f, selectedSignal);
+        outputSocket.SetValue(flowData);
     }
 }

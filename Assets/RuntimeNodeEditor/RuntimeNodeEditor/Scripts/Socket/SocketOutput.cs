@@ -6,8 +6,8 @@ namespace RuntimeNodeEditor
 {
     public class SocketOutput : Socket, IOutput, IPointerClickHandler, IDragHandler, IEndDragHandler
     {
-        public  Connection  connection;
-        private object      _value;
+        public Connection connection;
+        private object _value;
 
         public void SetValue(object value, bool invokeUpdate = true)
         {
@@ -52,7 +52,7 @@ namespace RuntimeNodeEditor
 
             Events.InvokeOutputSocketDragDropTo(null);
         }
-    
+
         public void Connect(Connection conn)
         {
             connection = conn;

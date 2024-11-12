@@ -12,17 +12,11 @@ public class MovementNode : Node
     {
         Register(outputSocket);
 
-        FriendManager.instance.startSimulation.AddListener(CreateMovementMap);
+        FuzzyManager.instance.startSimulation.AddListener(SetupMovement);
     }
 
-    private void CreateMovementMap()
+    private void SetupMovement(Fuzzy f)
     {
-        List<Friend> friends = FriendManager.instance.allFriends;
-        Dictionary<Friend, BehaviorTypes.MovementType> map = new Dictionary<Friend, BehaviorTypes.MovementType>();
-        foreach (Friend f in friends)
-        {
-            map.Add(f, movementType);
-        }
-        outputSocket.SetValue(map);
+        outputSocket.SetValue(new FlowData<BehaviorTypes.MovementType>(f, movementType));
     }
 }

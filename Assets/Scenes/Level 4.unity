@@ -545,7 +545,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1001260054}
   m_Layer: 0
-  m_Name: Friends
+  m_Name: Fuzzies
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -714,63 +714,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7185275968154944775, guid: 4cdd37dd26294cc4b9a8cd5c3cc60148, type: 3}
   m_PrefabInstance: {fileID: 1180192502}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1188473743
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1188473745}
-  - component: {fileID: 1188473744}
-  m_Layer: 0
-  m_Name: FriendManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1188473744
+--- !u!114 &1188473744 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 1235236869750914916, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+  m_PrefabInstance: {fileID: 8266009531876952202}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1188473743}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec785deb90d3d3740baf1767640cc0ab, type: 3}
+  m_Script: {fileID: 11500000, guid: 90708fde0fec3d84186f04e0bff322ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  allFriends: []
-  friendsParent: {fileID: 1001260053}
-  startButton: {fileID: 1068938876}
-  resetButton: {fileID: 1246428588}
-  startSimulation:
-    m_PersistentCalls:
-      m_Calls: []
-  resetSimulation:
-    m_PersistentCalls:
-      m_Calls: []
-  simulationUpdate:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!4 &1188473745
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1188473743}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1246428588 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4803946796356767843, guid: a1d7af92630664543a551cc3f4114f35, type: 3}
@@ -1071,6 +1025,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
+--- !u!1001 &8266009531876952202
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 105922388534695908, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1235236869750914916, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: resetButton
+      value: 
+      objectReference: {fileID: 1246428588}
+    - target: {fileID: 1235236869750914916, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: startButton
+      value: 
+      objectReference: {fileID: 1068938876}
+    - target: {fileID: 1235236869750914916, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: fuzziesParent
+      value: 
+      objectReference: {fileID: 1001260053}
+    - target: {fileID: 1890850187771171983, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
+      propertyPath: m_Name
+      value: FuzzyManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c7bd1661de402334fbe45861c56d48c5, type: 3}
 --- !u!1001 &8548759178543632522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1133,7 +1156,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 236804270}
-  - {fileID: 1188473745}
+  - {fileID: 8266009531876952202}
   - {fileID: 734112610}
   - {fileID: 3294922028923372917}
   - {fileID: 442370389}

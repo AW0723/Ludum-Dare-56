@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static BehaviorTypes;
 
-public class Friend : MonoBehaviour
+public class Fuzzy : MonoBehaviour
 {
     public static float movementSpeed;
 
@@ -75,51 +75,51 @@ public class Friend : MonoBehaviour
         spriteRenderer.sprite = sprite;
     }
 
-    private Friend GetClosestFriend()
+    private Fuzzy GetClosestFuzzy()
     {
         float closestDist = float.MaxValue;
-        Friend closestFriend = null;
+        Fuzzy closestFuzzy = null;
 
-        foreach (Friend f in FriendManager.instance.allFriends)
+        foreach (Fuzzy f in FuzzyManager.instance.allFuzzies)
         {
             if (f == this) { continue; }
             float dist = Vector2.Distance(transform.position, f.transform.position);
             if (dist < closestDist)
             {
                 closestDist = dist;
-                closestFriend = f;
+                closestFuzzy = f;
             }
         }
-        return closestFriend;
+        return closestFuzzy;
     }
 
-    public bool HasFriendWithinRadius(int radius)
+    public bool HasFuzzyWithinRadius(int radius)
     {
-        return GetClosestFriendVec().magnitude < radius;
+        return GetClosestFuzzyVec().magnitude < radius;
     }
 
     private void MoveTowardsClosest()
     {
-        stepVector = GetClosestFriendDir() * movementSpeed;
+        stepVector = GetClosestFuzzyDir() * movementSpeed;
     }
 
     private void MoveAwayClosest()
     {
-        stepVector = -GetClosestFriendDir() * movementSpeed;
+        stepVector = -GetClosestFuzzyDir() * movementSpeed;
     }
 
-    private Vector2 GetClosestFriendDir()
+    private Vector2 GetClosestFuzzyDir()
     {
-        return GetClosestFriendVec().normalized;
+        return GetClosestFuzzyVec().normalized;
     }
 
-    private Vector2 GetClosestFriendVec()
+    private Vector2 GetClosestFuzzyVec()
     {
-        Friend closestFriend = GetClosestFriend();
-        return closestFriend.transform.position - transform.position;
+        Fuzzy closestFuzzy = GetClosestFuzzy();
+        return closestFuzzy.transform.position - transform.position;
     }
 
-    public void CopyFrom(Friend f)
+    public void CopyFrom(Fuzzy f)
     {
         SetSignal(f.signal);
     }
