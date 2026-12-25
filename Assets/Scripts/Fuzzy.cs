@@ -15,8 +15,7 @@ public class Fuzzy : MonoBehaviour
         set => SetSignal(value);
     }
     public bool isSimulating;
-    // TODO: maybe this should be somewhere else?
-    public List<Sprite> fuzzySprites = new List<Sprite>();
+    public FuzzyData fuzzyData;
 
     [SerializeField] private Signal _signal;
     private Vector2 stepVector;
@@ -71,7 +70,7 @@ public class Fuzzy : MonoBehaviour
         _signal = signal;
         Signal[] signalArr = (Signal[])Enum.GetValues(typeof(Signal));
         int index = Array.IndexOf(signalArr, signal);
-        Sprite sprite = fuzzySprites[index];
+        Sprite sprite = fuzzyData.coloredSprites[index];
         spriteRenderer.sprite = sprite;
     }
 

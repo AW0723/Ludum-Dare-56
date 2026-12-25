@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0747646024566b8499a38738a4dd554f, type: 3}
+  m_Name: Fuzzy Data
+  m_EditorClassIdentifier: 
+  coloredSprites:
+  - {fileID: 21300000, guid: c203fac4e864ce542b4db4ca8b49e9e6, type: 3}
+  - {fileID: 21300000, guid: 028ac66f4d32f224e97f691d9bcc8a43, type: 3}
+  - {fileID: 21300000, guid: 79ac5e1172f7435478e500481e1eb36b, type: 3}

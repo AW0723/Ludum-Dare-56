@@ -79,6 +79,68 @@ public class BehaviorNodeEditor : NodeEditor
         }
     }
 
+    private void OnNodePointerClick(Node node, PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            var ctx = new ContextMenuBuilder()
+                .Add("duplicate", () => DuplicateNode(node))
+                .Add("clear connections", () => ClearConnections(node))
+                .Add("delete", () => DeleteNode(node))
+                .Build();
+
+            SetContextMenu(ctx);
+            DisplayContextMenu();
+        }
+    }
+
+    private void OnNodeConnectionPointerClick(string connId, PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            var ctx = new ContextMenuBuilder()
+            .Add("clear connection", () => DisconnectConnection(connId))
+            .Build();
+
+            SetContextMenu(ctx);
+            DisplayContextMenu();
+        }
+    }
+
+    private void DuplicateNode(Node node)
+    {
+        Graph.Duplicate(node);
+        CloseContextMenu();
+    }
+
+    private void ClearConnections(Node node)
+    {
+        Graph.ClearConnectionsOf(node);
+        CloseContextMenu();
+    }
+
+    private void AddNode(string prefabPath)
+    {
+        Node node = Graph.Create(prefabPath);
+        // TODO: show warning when an output node already exists
+        if(node.GetType() == typeof(BehaviorOutputNode))
+        {
+            outputNode = (BehaviorOutputNode)node;
+        }
+    }
+
+    private void DeleteNode(Node node)
+    {
+        Graph.Delete(node);
+        CloseContextMenu();
+    }
+
+    private void DisconnectConnection(string line_id)
+    {
+        Graph.Disconnect(line_id);
+        CloseContextMenu();
+    }
+
     private ContextItemData GetLevelCreateNodeContextMenu(int level)
     {
         // TODO: move this to somewhere else
@@ -144,67 +206,5 @@ public class BehaviorNodeEditor : NodeEditor
                     .Add("graph/save", () => SaveGraph(savePath))
                     .Build();
         }
-    }
-
-    private void OnNodePointerClick(Node node, PointerEventData eventData)
-    {
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            var ctx = new ContextMenuBuilder()
-                .Add("duplicate", () => DuplicateNode(node))
-                .Add("clear connections", () => ClearConnections(node))
-                .Add("delete", () => DeleteNode(node))
-                .Build();
-
-            SetContextMenu(ctx);
-            DisplayContextMenu();
-        }
-    }
-
-    private void OnNodeConnectionPointerClick(string connId, PointerEventData eventData)
-    {
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            var ctx = new ContextMenuBuilder()
-            .Add("clear connection", () => DisconnectConnection(connId))
-            .Build();
-
-            SetContextMenu(ctx);
-            DisplayContextMenu();
-        }
-    }
-
-    private void DuplicateNode(Node node)
-    {
-        Graph.Duplicate(node);
-        CloseContextMenu();
-    }
-
-    private void ClearConnections(Node node)
-    {
-        Graph.ClearConnectionsOf(node);
-        CloseContextMenu();
-    }
-
-    private void AddNode(string prefabPath)
-    {
-        Node node = Graph.Create(prefabPath);
-        // TODO: show warning when an output node already exists
-        if(node.GetType() == typeof(BehaviorOutputNode))
-        {
-            outputNode = (BehaviorOutputNode)node;
-        }
-    }
-
-    private void DeleteNode(Node node)
-    {
-        Graph.Delete(node);
-        CloseContextMenu();
-    }
-
-    private void DisconnectConnection(string line_id)
-    {
-        Graph.Disconnect(line_id);
-        CloseContextMenu();
     }
 }
