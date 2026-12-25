@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
+  m_Name: Getting Together
+  m_EditorClassIdentifier: 
+  title: Getting Together
+  hint: Fuzzies don't know what to do! Add a movement node and drag a wire from it
+    into the behavior box, then press Run. Hexagons show how many fuzzies must touch
+    them at once.
+  fuzzies:
+  - position: {x: -0.79, y: 2.31}
+    color: 0
+  - position: {x: 5.9, y: 2.23}
+    color: 0
+  targets:
+  - type: 0
+    count: 2
+    position: {x: 2.64, y: 2.28}
+    scale: 1.2
+    needsColor: 0
+    color: 0
+  allowedNodes: 000000000100000002000000
+  canRecolor: 0
+  par: 1
+  startingGraph: {fileID: 4900000, guid: f0d9e212e2ecdf64398186a58ee22959, type: 3}

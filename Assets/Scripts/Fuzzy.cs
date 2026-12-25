@@ -1,133 +1,139 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static BehaviorTypes;
 
+/// <summary>
+/// One creature. It senses its closest neighbour and carries out the decision it is given;
+/// FuzzyManager owns the simulation loop.
+/// </summary>
+[RequireComponent(typeof(Rigidbody2D))]
 public class Fuzzy : MonoBehaviour
 {
-    public static float movementSpeed;
+    public const float MovementSpeed = 1f;
 
-    public MovementType currentMovement;
+    public FuzzyData fuzzyData;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    private Rigidbody2D body;
+    private Signal _signal;
+    private float phase;
+    private float celebrateUntil;
+
+    public MovementType CurrentMovement { get; private set; }
+
     public Signal signal
     {
         get => _signal;
-        set => SetSignal(value);
-    }
-    public bool isSimulating;
-    public FuzzyData fuzzyData;
-
-    [SerializeField] private Signal _signal;
-    private Vector2 stepVector;
-    private SpriteRenderer spriteRenderer;
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (isSimulating)
+        set
         {
-            SimulationUpdate();
-        }
-
-        if (Input.GetMouseButtonDown(0) && !isSimulating)
-        {
-            var mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
-            if (hit && hit.collider.gameObject == gameObject)
-            {
-                RotateSignal();
-            }
+            _signal = value;
+            spriteRenderer.sprite = fuzzyData.coloredSprites[(int)value];
         }
     }
 
-    private void SimulationUpdate()
+    public Vector2 Position => body.position;
+
+    private void Awake()
     {
-        switch (currentMovement)
-        {
-            case MovementType.Idle:
-                stepVector = Vector2.zero; break;
-            case MovementType.TowardsClosest:
-                MoveTowardsClosest(); break;
-            case MovementType.AwayClosest:
-                MoveAwayClosest(); break;
-        }
-        transform.position = (Vector2)transform.position + (stepVector * Time.deltaTime);
+        body = GetComponent<Rigidbody2D>();
+        body.freezeRotation = true;
+        phase = Random.value * 10f;
     }
 
-    private void RotateSignal()
+    private void Update()
     {
-        SetSignal(GetNextEnum(_signal));
+        AnimateSprite();
     }
 
-    private void SetSignal(Signal signal)
+    public void Place(Vector2 position, Signal color)
     {
-        _signal = signal;
-        Signal[] signalArr = (Signal[])Enum.GetValues(typeof(Signal));
-        int index = Array.IndexOf(signalArr, signal);
-        Sprite sprite = fuzzyData.coloredSprites[index];
-        spriteRenderer.sprite = sprite;
+        transform.position = position;
+        body.position = position;
+        signal = color;
+        CurrentMovement = MovementType.Idle;
+        body.velocity = Vector2.zero;
     }
 
-    private Fuzzy GetClosestFuzzy()
+    public void Apply(FuzzyDecision decision)
+    {
+        CurrentMovement = decision.movement;
+        if (decision.color != _signal) { signal = decision.color; }
+    }
+
+    /// <summary>Sets the velocity for the coming physics step.</summary>
+    public void UpdateVelocity(IReadOnlyList<Fuzzy> others, float deltaTime)
+    {
+        Fuzzy closest = FindClosest(others);
+        body.velocity = closest == null
+            ? Vector2.zero
+            : GetDirection(closest.Position - Position, deltaTime) * MovementSpeed;
+    }
+
+    public void Stop()
+    {
+        CurrentMovement = MovementType.Idle;
+        body.velocity = Vector2.zero;
+    }
+
+    public void Celebrate(float seconds)
+    {
+        celebrateUntil = Time.time + seconds;
+    }
+
+    public Fuzzy FindClosest(IReadOnlyList<Fuzzy> others)
     {
         float closestDist = float.MaxValue;
-        Fuzzy closestFuzzy = null;
-
-        foreach (Fuzzy f in FuzzyManager.instance.allFuzzies)
+        Fuzzy closest = null;
+        for (int i = 0; i < others.Count; i++)
         {
-            if (f == this) { continue; }
-            float dist = Vector2.Distance(transform.position, f.transform.position);
+            Fuzzy other = others[i];
+            if (other == this) { continue; }
+            float dist = (other.Position - Position).sqrMagnitude;
             if (dist < closestDist)
             {
                 closestDist = dist;
-                closestFuzzy = f;
+                closest = other;
             }
         }
-        return closestFuzzy;
+        return closest;
     }
 
-    public bool HasFuzzyWithinRadius(int radius)
+    private Vector2 GetDirection(Vector2 toClosest, float deltaTime)
     {
-        return GetClosestFuzzyVec().magnitude < radius;
+        switch (CurrentMovement)
+        {
+            case MovementType.TowardsClosest: return toClosest.normalized;
+            case MovementType.AwayClosest: return -toClosest.normalized;
+            case MovementType.ClockwiseClosest: return OrbitDirection(toClosest, 1f, deltaTime);
+            case MovementType.CounterClockwiseClosest: return OrbitDirection(toClosest, -1f, deltaTime);
+            default: return Vector2.zero;
+        }
     }
 
-    private void MoveTowardsClosest()
+    // Walking along the tangent slowly spirals outwards, so lean in by half a step to hold the distance.
+    private static Vector2 OrbitDirection(Vector2 toClosest, float turn, float deltaTime)
     {
-        stepVector = GetClosestFuzzyDir() * movementSpeed;
+        float distance = toClosest.magnitude;
+        if (distance < 0.0001f) { return Vector2.zero; }
+
+        Vector2 inward = toClosest / distance;
+        Vector2 tangent = new Vector2(-inward.y, inward.x) * turn;
+        float lean = Mathf.Clamp01(MovementSpeed * deltaTime / (2f * distance));
+        return (tangent + inward * lean).normalized;
     }
 
-    private void MoveAwayClosest()
+    // Purely cosmetic: only the child sprite moves, never the collider.
+    private void AnimateSprite()
     {
-        stepVector = -GetClosestFuzzyDir() * movementSpeed;
-    }
+        float t = Time.time + phase;
+        bool moving = body.velocity.sqrMagnitude > 0.01f;
+        float squash = Mathf.Sin(t * (moving ? 12f : 3f)) * (moving ? 0.06f : 0.025f);
+        float hop = Time.time < celebrateUntil ? Mathf.Abs(Mathf.Sin(t * 9f)) * 0.35f : 0f;
 
-    private Vector2 GetClosestFuzzyDir()
-    {
-        return GetClosestFuzzyVec().normalized;
-    }
-
-    private Vector2 GetClosestFuzzyVec()
-    {
-        Fuzzy closestFuzzy = GetClosestFuzzy();
-        return closestFuzzy.transform.position - transform.position;
-    }
-
-    public void CopyFrom(Fuzzy f)
-    {
-        SetSignal(f.signal);
-    }
-
-    public T GetNextEnum<T>(T val) where T : Enum
-    {
-        T[] arr = (T[])Enum.GetValues(val.GetType());
-        int i = Array.IndexOf(arr, val);
-        int next = (i + 1) % arr.Length;
-        return arr[next];
+        Transform visual = spriteRenderer.transform;
+        visual.localScale = new Vector3(1f + squash, 1f - squash, 1f);
+        visual.localPosition = new Vector3(0f, hop, 0f);
+        float tilt = moving ? -body.velocity.x * 8f : 0f;
+        visual.localRotation = Quaternion.Lerp(visual.localRotation, Quaternion.Euler(0f, 0f, tilt), Time.deltaTime * 8f);
     }
 }

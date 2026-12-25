@@ -1,210 +1,171 @@
+using System;
 using RuntimeNodeEditor;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
+/// <summary>The panel where the player wires up the fuzzies' behavior.</summary>
 public class BehaviorNodeEditor : NodeEditor
 {
-    private int level;
-    private string savePath;
-    private BehaviorOutputNode outputNode;
+    private static readonly Color BackgroundColor = new Color32(0x4A, 0x53, 0x60, 0xFF);
+    private static readonly Vector2 OutputPosition = new Vector2(330f, 20f);
 
-    public void StartEditor(NodeGraph graph, int level)
+    [SerializeField] private RectTransform graphHolder;
+    [SerializeField] private CanvasGroup palette;
+    [SerializeField] private Button paletteButton;
+
+    private LevelDefinition level;
+    private BehaviorOutputNode outputNode;
+    private Node selected;
+    private int created;
+
+    public event Action Changed;
+
+    public IFuzzyBrain Brain => outputNode;
+    public bool OutputIsConnected => outputNode.movementInput.HasConnection() || outputNode.signalInput.HasConnection();
+
+    /// <summary>Nodes the player used, not counting the behavior output.</summary>
+    public int NodeCount => Graph.nodes.Count - 1;
+
+    public bool IsTyping
     {
-        this.level = level;
-        StartEditor(graph);
+        get
+        {
+            GameObject focus = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            return focus != null && focus.TryGetComponent(out TMP_InputField field) && field.isFocused;
+        }
+    }
+
+    private void Update()
+    {
+        bool delete = Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace);
+        if (delete && palette.interactable && selected != null && !IsTyping) { DeleteNode(selected); }
+    }
+
+    /// <summary>Shows a level's graph: the saved one if there is any, otherwise the level's own start.</summary>
+    public void Open(LevelDefinition definition, string savedGraph)
+    {
+        level = definition;
+        if (Graph == null)
+        {
+            StartEditor(CreateGraph<NodeGraph>(graphHolder, BackgroundColor, Color.white));
+            BuildPalette();
+        }
+
+        CloseContextMenu();
+        Graph.Clear();
+        selected = null;
+        if (!string.IsNullOrEmpty(savedGraph)) { Graph.LoadFileFromJsonContent(savedGraph); }
+        else if (level.startingGraph != null) { Graph.LoadFileFromJsonContent(level.startingGraph.text); }
+
+        outputNode = Graph.nodes.Find(node => node is BehaviorOutputNode) as BehaviorOutputNode;
+        if (outputNode == null) { outputNode = (BehaviorOutputNode)Graph.Create(NodeCatalog.OutputPath, OutputPosition); }
     }
 
     public override void StartEditor(NodeGraph graph)
     {
         base.StartEditor(graph);
-
-        savePath = Application.dataPath + "/Resources/LevelGraphs/BehaviorGraph.json";
-        string levelPath = "LevelGraphs/Level" + level.ToString();
-        LoadGraphFromResources(levelPath);
-
         Events.OnGraphPointerClickEvent += OnGraphPointerClick;
+        Events.OnNodePointerDownEvent += (node, _) => selected = node;
         Events.OnNodePointerClickEvent += OnNodePointerClick;
-        Events.OnConnectionPointerClickEvent += OnNodeConnectionPointerClick;
-        FuzzyManager.instance.resetSimulation.AddListener(OnResetSimulation);
-        FuzzyManager.instance.startSimulation.AddListener(OnStartSimulation);
-
+        Events.OnConnectionPointerClickEvent += OnConnectionPointerClick;
+        Events.OnSocketConnect += (_, __) => Sound.Play("click");
         Graph.SetSize(Vector2.one * 5000);
     }
 
-    private void OnResetSimulation()
-    {
-        Graph.ResetOutputs();
-        EnableEditor();
-    }
-
-    private void OnStartSimulation(Fuzzy _f)
-    {
-        DisableEditor();
-    }
-
-    private void SaveGraph(string savePath)
+    public void SetLocked(bool locked)
     {
         CloseContextMenu();
-        Graph.SaveFile(savePath);
+        palette.interactable = !locked;
+        if (locked) { DisableEditor(); }
+        else { EnableEditor(); }
     }
 
-    private void LoadGraphFromPath(string savePath)
+    private void BuildPalette()
     {
-        CloseContextMenu();
-        Graph.Clear();
-        Graph.LoadFileFromPath(savePath);
+        foreach (NodeKind kind in level.allowedNodes)
+        {
+            NodeInfo info = NodeCatalog.Get(kind);
+            Button button = Instantiate(paletteButton, paletteButton.transform.parent);
+            button.GetComponentInChildren<TMP_Text>().text = info.label;
+            button.image.color = info.tint;
+            button.onClick.AddListener(() => AddFromPalette(info));
+            button.gameObject.SetActive(true);
+        }
     }
 
-    private void LoadGraphFromResources(string loadPath)
+    // New nodes appear in the middle of what is visible, laid out in a small grid so they do not cover each other.
+    private void AddFromPalette(NodeInfo info)
     {
-        CloseContextMenu();
-        Graph.Clear();
-        Graph.LoadFileFromResources(loadPath);
+        Vector2 center = RectTransformUtility.WorldToScreenPoint(null, graphHolder.TransformPoint(graphHolder.rect.center));
+        Vector2 position = RuntimeNodeEditor.Utility.GetLocalPointIn(Graph.nodeContainer, center);
+        int step = created++ % 6;
+        AddNode(info, position + new Vector2(-330f + 190f * (step / 3), 110f - 110f * (step % 3)));
+    }
+
+    private void AddNode(NodeInfo info, Vector2 position)
+    {
+        selected = Graph.Create(info.prefabPath, position);
+        Sound.Play("click");
+        Changed?.Invoke();
     }
 
     private void OnGraphPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left)
+        selected = null;
+        CloseContextMenu();
+        if (eventData.button != PointerEventData.InputButton.Right) { return; }
+
+        Vector2 position = RuntimeNodeEditor.Utility.GetLocalPointIn(Graph.nodeContainer, eventData.position);
+        var menu = new ContextMenuBuilder();
+        foreach (NodeKind kind in level.allowedNodes)
         {
-            CloseContextMenu();
+            NodeInfo info = NodeCatalog.Get(kind);
+            menu.Add(info.category + "/" + info.label, () => AddNode(info, position));
         }
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            var ctx = GetLevelCreateNodeContextMenu(level);
-            if (ctx != null)
-            {
-                SetContextMenu(ctx);
-                DisplayContextMenu();
-            }
-        }
+#if UNITY_EDITOR
+        // For making a level's starting graph: save it, rename the file and assign it to the level.
+        menu.Add("graph/save", () => Graph.SaveFile(Application.dataPath + "/Resources/LevelGraphs/BehaviorGraph.json"));
+#endif
+        Show(menu);
     }
 
     private void OnNodePointerClick(Node node, PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            var ctx = new ContextMenuBuilder()
-                .Add("duplicate", () => DuplicateNode(node))
-                .Add("clear connections", () => ClearConnections(node))
-                .Add("delete", () => DeleteNode(node))
-                .Build();
+        if (eventData.button != PointerEventData.InputButton.Right) { return; }
 
-            SetContextMenu(ctx);
-            DisplayContextMenu();
-        }
+        var menu = new ContextMenuBuilder();
+        if (node != outputNode) { menu.Add("duplicate", () => DuplicateNode(node)); }
+        menu.Add("clear connections", () => Graph.ClearConnectionsOf(node));
+        if (node != outputNode) { menu.Add("delete", () => DeleteNode(node)); }
+        Show(menu);
     }
 
-    private void OnNodeConnectionPointerClick(string connId, PointerEventData eventData)
+    private void OnConnectionPointerClick(string connectionId, PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            var ctx = new ContextMenuBuilder()
-            .Add("clear connection", () => DisconnectConnection(connId))
-            .Build();
+        if (eventData.button != PointerEventData.InputButton.Right) { return; }
+        Show(new ContextMenuBuilder().Add("clear connection", () => Graph.Disconnect(connectionId)));
+    }
 
-            SetContextMenu(ctx);
-            DisplayContextMenu();
-        }
+    private void Show(ContextMenuBuilder menu)
+    {
+        CloseContextMenu();
+        SetContextMenu(menu.Build());
+        DisplayContextMenu();
     }
 
     private void DuplicateNode(Node node)
     {
         Graph.Duplicate(node);
-        CloseContextMenu();
-    }
-
-    private void ClearConnections(Node node)
-    {
-        Graph.ClearConnectionsOf(node);
-        CloseContextMenu();
-    }
-
-    private void AddNode(string prefabPath)
-    {
-        Node node = Graph.Create(prefabPath);
-        // TODO: show warning when an output node already exists
-        if(node.GetType() == typeof(BehaviorOutputNode))
-        {
-            outputNode = (BehaviorOutputNode)node;
-        }
+        Changed?.Invoke();
     }
 
     private void DeleteNode(Node node)
     {
+        if (node == outputNode) { return; }
         Graph.Delete(node);
-        CloseContextMenu();
-    }
-
-    private void DisconnectConnection(string line_id)
-    {
-        Graph.Disconnect(line_id);
-        CloseContextMenu();
-    }
-
-    private ContextItemData GetLevelCreateNodeContextMenu(int level)
-    {
-        // TODO: move this to somewhere else
-        switch (level)
-        {
-            case 1:
-            case 2:
-            case 3:
-                return new ContextMenuBuilder()
-                    .Add("movement/move towards", () => AddNode("Nodes/MoveTowardsClosestNode"))
-                    .Add("movement/move away", () => AddNode("Nodes/MoveAwayClosestNode"))
-                    .Add("movement/idle", () => AddNode("Nodes/IdleNode"))
-                    .Add("output/behavior", () => AddNode("Nodes/BehaviorOutputNode"))
-                    .Build();
-            case 4:
-            case 5:
-                return new ContextMenuBuilder()
-                    .Add("movement/move away", () => AddNode("Nodes/MoveAwayClosestNode"))
-                    .Add("movement/move towards", () => AddNode("Nodes/MoveTowardsClosestNode"))
-                    .Add("movement/idle", () => AddNode("Nodes/IdleNode"))
-                    .Add("detection/has fuzzy in radius", () => AddNode("Nodes/HasFriendInRadiusNode"))
-                    .Add("operation/switch", () => AddNode("Nodes/SwitchNode"))
-                    .Add("output/behavior", () => AddNode("Nodes/BehaviorOutputNode"))
-                    .Build();
-            case 6:
-            case 7:
-            case 8:
-                return new ContextMenuBuilder()
-                    .Add("movement/move away", () => AddNode("Nodes/MoveAwayClosestNode"))
-                    .Add("movement/move towards", () => AddNode("Nodes/MoveTowardsClosestNode"))
-                    .Add("movement/idle", () => AddNode("Nodes/IdleNode"))
-                    .Add("color/current color", () => AddNode("Nodes/CurrentSignalNode"))
-                    .Add("color/color is", () => AddNode("Nodes/SignalIsNode"))
-                    .Add("detection/has fuzzy in radius", () => AddNode("Nodes/HasFriendInRadiusNode"))
-                    .Add("operation/switch", () => AddNode("Nodes/SwitchNode"))
-                    .Add("output/behavior", () => AddNode("Nodes/BehaviorOutputNode"))
-                    .Build();
-            case 9:
-                return new ContextMenuBuilder()
-                    .Add("movement/move away", () => AddNode("Nodes/MoveAwayClosestNode"))
-                    .Add("movement/move towards", () => AddNode("Nodes/MoveTowardsClosestNode"))
-                    .Add("movement/idle", () => AddNode("Nodes/IdleNode"))
-                    .Add("color/current color", () => AddNode("Nodes/CurrentSignalNode"))
-                    .Add("color/color", () => AddNode("Nodes/SignalNode"))
-                    .Add("color/color is", () => AddNode("Nodes/SignalIsNode"))
-                    .Add("detection/has fuzzy in radius", () => AddNode("Nodes/HasFriendInRadiusNode"))
-                    .Add("operation/switch", () => AddNode("Nodes/SwitchNode"))
-                    .Add("output/behavior", () => AddNode("Nodes/BehaviorOutputNode"))
-                    .Build();
-            default:
-                return new ContextMenuBuilder()
-                    //.Add("closest friend", () => AddNode("Nodes/ClosestFriendNode"))
-                    .Add("movement/move away", () => AddNode("Nodes/MoveAwayClosestNode"))
-                    .Add("movement/move towards", () => AddNode("Nodes/MoveTowardsClosestNode"))
-                    .Add("movement/idle", () => AddNode("Nodes/IdleNode"))
-                    .Add("color/current color", () => AddNode("Nodes/CurrentSignalNode"))
-                    .Add("color/color", () => AddNode("Nodes/SignalNode"))
-                    .Add("color/color is", () => AddNode("Nodes/SignalIsNode"))
-                    .Add("detection/has fuzzy in radius", () => AddNode("Nodes/HasFriendInRadiusNode"))
-                    .Add("operation/switch", () => AddNode("Nodes/SwitchNode"))
-                    .Add("output/behavior", () => AddNode("Nodes/BehaviorOutputNode"))
-                    .Add("graph/load", () => LoadGraphFromPath(savePath))
-                    .Add("graph/save", () => SaveGraph(savePath))
-                    .Build();
-        }
+        selected = null;
+        Changed?.Invoke();
     }
 }

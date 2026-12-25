@@ -1,27 +1,37 @@
 using RuntimeNodeEditor;
-using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
-public class HasFriendInRadiusNode : Node
+public class HasFriendInRadiusNode : BehaviorNode
 {
+    private const string RadiusKey = "radius";
+
     public TMP_InputField radiusField;
     public SocketOutput outputSocket;
 
+    private int radius = 1;
+
     public override void Setup()
     {
-        Register(outputSocket);
+        RegisterOutput(outputSocket, SocketType.Boolean);
         SetHeader("has fuzzy in radius");
 
-        radiusField.text = "1";
         radiusField.contentType = TMP_InputField.ContentType.IntegerNumber;
-
-        FuzzyManager.instance.simulationUpdate.AddListener(SetupBoolean);
+        radiusField.characterLimit = 2;
+        radiusField.onEndEdit.AddListener(SetRadius);
+        SetRadius("1");
     }
 
-    private void SetupBoolean(Fuzzy f)
+    public override void OnSerialize(Serializer serializer) => serializer.Add(RadiusKey, radius.ToString());
+
+    public override void OnDeserialize(Serializer serializer) => SetRadius(serializer.Get(RadiusKey));
+
+    protected override int? Compute(FuzzySenses senses) => ToValue(senses.neighbourDistance < radius);
+
+    // Anything that is not a sensible number falls back to the last good one.
+    private void SetRadius(string text)
     {
-        int radius = int.Parse(radiusField.text);
-        bool hasFuzzyWithinRadius = f.HasFuzzyWithinRadius(radius);
-        outputSocket.SetValue(new FlowData<bool>(f, hasFuzzyWithinRadius));
+        if (int.TryParse(text, out int value)) { radius = Mathf.Clamp(value, 1, 30); }
+        radiusField.SetTextWithoutNotify(radius.ToString());
     }
 }

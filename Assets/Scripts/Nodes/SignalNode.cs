@@ -1,29 +1,15 @@
 using RuntimeNodeEditor;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
 
-public class SignalNode : Node
+public class SignalNode : DropdownNode
 {
-    public TMP_Dropdown dropdown;
     public SocketOutput outputSocket;
 
     public override void Setup()
     {
-        Register(outputSocket);
-
+        RegisterOutput(outputSocket, SocketType.Color);
         SetHeader("color");
-
-        dropdown.AddOptions(BehaviorTypes.GetDropdownOptions<BehaviorTypes.Signal>());
-
-        FuzzyManager.instance.startSimulation.AddListener(SetupSignal);
+        SetupDropdown<BehaviorTypes.Signal>();
     }
 
-    private void SetupSignal(Fuzzy f)
-    {
-        BehaviorTypes.Signal selectedSignal = (BehaviorTypes.Signal)dropdown.value;
-        FlowData<BehaviorTypes.Signal> flowData = new FlowData<BehaviorTypes.Signal>(f, selectedSignal);
-        outputSocket.SetValue(flowData);
-    }
+    protected override int? Compute(FuzzySenses senses) => dropdown.value;
 }

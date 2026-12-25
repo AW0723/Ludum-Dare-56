@@ -58,9 +58,12 @@ namespace RuntimeNodeEditor
             connection = conn;
         }
 
-        public void Disconnect()
+        public void Disconnect(Connection conn)
         {
-            connection = null;
+            if (connection == conn)
+            {
+                connection = null;
+            }
         }
 
         public override bool HasConnection()

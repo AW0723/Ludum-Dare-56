@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
+  m_Name: Now They Know
+  m_EditorClassIdentifier: 
+  title: Now They Know
+  hint: Everything they have learned, all at once.
+  fuzzies:
+  - position: {x: -10, y: 4.5}
+    color: 0
+  - position: {x: -0.5, y: 2.5}
+    color: 0
+  - position: {x: -2, y: 5}
+    color: 0
+  - position: {x: 4, y: 1.5}
+    color: 0
+  - position: {x: 10.5, y: 5.5}
+    color: 0
+  targets:
+  - type: 0
+    count: 1
+    position: {x: -7.6, y: 2.4}
+    scale: 1.2
+    needsColor: 0
+    color: 0
+  - type: 0
+    count: 1
+    position: {x: -0.3, y: 5}
+    scale: 1.2
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: -3.5, y: 2.2}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: 1, y: 2}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 0
+    count: 1
+    position: {x: -11.6, y: 2.6}
+    scale: 1.2
+    needsColor: 0
+    color: 0
+  allowedNodes: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c000000
+  canRecolor: 1
+  par: 8
+  startingGraph: {fileID: 0}

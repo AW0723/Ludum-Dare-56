@@ -44,16 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90708fde0fec3d84186f04e0bff322ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  allFuzzies: []
-  fuzziesParent: {fileID: 0}
-  startButton: {fileID: 0}
-  resetButton: {fileID: 0}
-  startSimulation:
-    m_PersistentCalls:
-      m_Calls: []
-  resetSimulation:
-    m_PersistentCalls:
-      m_Calls: []
-  simulationUpdate:
-    m_PersistentCalls:
-      m_Calls: []
+  fuzzyPrefab: {fileID: 3133357266351206805, guid: 9f4e6fcd0b651dd4c9696ad35292c972, type: 3}
+  stayTargetPrefab: {fileID: 4729628843672526730, guid: 436de632cb3c1c442b2d8ecc8c398ec8, type: 3}
+  onceTargetPrefab: {fileID: 1863312984252991110, guid: 5081664ca875270438f266179137a148, type: 3}

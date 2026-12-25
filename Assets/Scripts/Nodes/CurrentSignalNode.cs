@@ -1,24 +1,14 @@
 using RuntimeNodeEditor;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
-using static BehaviorTypes;
 
-public class CurrentSignalNode : Node
+public class CurrentSignalNode : BehaviorNode
 {
     public SocketOutput outputSocket;
 
     public override void Setup()
     {
-        Register(outputSocket);
-        SetHeader("current color");
-
-        FuzzyManager.instance.simulationUpdate.AddListener(SetupSignal);
+        RegisterOutput(outputSocket, SocketType.Color);
+        SetHeader("my color");
     }
 
-    private void SetupSignal(Fuzzy f)
-    {
-        outputSocket.SetValue(new FlowData<Signal>(f, f.signal));
-    }
+    protected override int? Compute(FuzzySenses senses) => (int)senses.ownColor;
 }

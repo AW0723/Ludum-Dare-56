@@ -1,36 +1,62 @@
-using RuntimeNodeEditor;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class LevelManager : MonoBehaviour
+/// <summary>Knows which level is being played and which ones are open, and moves between scenes.</summary>
+public static class LevelManager
 {
-    public static LevelManager instance;
+    public const string MenuScene = "Main Menu";
+    public const string GameScene = "Game";
 
-    private int currLevel;
+    // A player who is stuck can leave this many levels unsolved and still move on.
+    private const int SkipsAllowed = 2;
 
-    private void Awake()
+    private static LevelCatalog catalog;
+
+    public static LevelCatalog Catalog => catalog != null ? catalog : catalog = LevelCatalog.Load();
+    public static int CurrentIndex { get; private set; }
+    public static LevelDefinition Current => Catalog.Levels[CurrentIndex];
+    public static bool HasNext => CurrentIndex < Catalog.Levels.Count - 1;
+
+    public static bool IsUnlocked(int index)
     {
-        if (instance != null && instance != this)
+        int unsolvedBefore = 0;
+        for (int i = 0; i < index; i++)
         {
-            Destroy(this);
-            return;
+            if (!LevelProgress.IsSolved(Catalog.Levels[i])) { unsolvedBefore++; }
         }
-        else
+        return unsolvedBefore <= SkipsAllowed;
+    }
+
+    /// <summary>The first level that is not solved yet, or the last level when everything is.</summary>
+    public static int FirstUnsolved()
+    {
+        for (int i = 0; i < Catalog.Levels.Count; i++)
         {
-            instance = this;
+            if (!LevelProgress.IsSolved(Catalog.Levels[i])) { return i; }
         }
+        return Catalog.Levels.Count - 1;
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public static int CountSolved()
     {
-
+        int solved = 0;
+        foreach (LevelDefinition level in Catalog.Levels)
+        {
+            if (LevelProgress.IsSolved(level)) { solved++; }
+        }
+        return solved;
     }
 
-    // Update is called once per frame
-    void Update()
+    public static void Play(int index)
     {
-
+        CurrentIndex = index;
+        SceneManager.LoadScene(GameScene);
     }
+
+    public static void PlayNext()
+    {
+        if (HasNext) { Play(CurrentIndex + 1); }
+        else { OpenMenu(); }
+    }
+
+    public static void OpenMenu() => SceneManager.LoadScene(MenuScene);
 }

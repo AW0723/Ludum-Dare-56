@@ -26,6 +26,11 @@ namespace RuntimeNodeEditor
         public void SetSocketType(SocketType socketType)
         {
             this.socketType = socketType;
+            handleImage.color = GetColor(socketType);
+        }
+
+        public static Color GetColor(SocketType socketType)
+        {
             string colorHex = "#FFFFFF";
             switch(socketType)
             {
@@ -34,7 +39,7 @@ namespace RuntimeNodeEditor
                 case SocketType.Boolean: colorHex = "#FF79B9"; break;
             }
             ColorUtility.TryParseHtmlString(colorHex, out Color color);
-            handleImage.color = color;
+            return color;
         }
 
         public virtual void Setup() { }

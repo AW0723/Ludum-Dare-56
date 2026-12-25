@@ -117,6 +117,7 @@ namespace RuntimeNodeEditor
             connections.Add(connection);
             input.OwnerNode.Connect(input, output);
             drawer.Add(connection.connId, output.handle, input.handle);
+            drawer.SetConnectionColor(connection.connId, Socket.GetColor(output.socketType));
 
             _signalSystem.InvokeSocketConnection(input, output);
         }
@@ -130,7 +131,7 @@ namespace RuntimeNodeEditor
             input.OwnerNode.Disconnect(input, output);
 
             input.Disconnect(conn);
-            output.Disconnect();
+            output.Disconnect(conn);
 
             connections.Remove(conn);
             _signalSystem.InvokeSocketDisconnection(input, output);
@@ -143,6 +144,13 @@ namespace RuntimeNodeEditor
             {
                 Disconnect(conn);
             }
+        }
+
+        public void Disconnect(SocketOutput output)
+        {
+            connections.Where(conn => conn.output == output)
+                .ToList()
+                .ForEach(conn => Disconnect(conn));
         }
 
         public void Disconnect(string id)
@@ -317,7 +325,8 @@ namespace RuntimeNodeEditor
 
         protected virtual void OnOutputDragDroppedTo(SocketInput target)
         {
-            if (_currentDraggingSocket == null || target == null)
+            //  a wire of the wrong type must not knock out the one already there
+            if (_currentDraggingSocket == null || target == null || target.socketType != _currentDraggingSocket.socketType)
             {
                 _currentDraggingSocket = null;
                 drawer.CancelDrag();
@@ -414,7 +423,9 @@ namespace RuntimeNodeEditor
         {
             if (eventData.button == PointerEventData.InputButton.Left)
             {
-                _graphContainer.localPosition += new Vector3(eventData.delta.x, eventData.delta.y);
+                //  delta is in screen pixels, the graph lives in canvas units
+                var scale = _graphContainer.parent.lossyScale;
+                _graphContainer.localPosition += new Vector3(eventData.delta.x / scale.x, eventData.delta.y / scale.y);
             }
         }
 
@@ -495,6 +506,7 @@ namespace RuntimeNodeEditor
                 input.OwnerNode.Connect(input, output);
 
                 drawer.Add(connection.connId, output.handle, input.handle);
+                drawer.SetConnectionColor(connection.connId, Socket.GetColor(output.socketType));
             }
         }
 

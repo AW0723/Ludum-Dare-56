@@ -1,60 +1,28 @@
 using RuntimeNodeEditor;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using static BehaviorTypes;
 
-public class BehaviorOutputNode : Node
+/// <summary>The end of the graph: whatever reaches it is what the fuzzies do.</summary>
+public class BehaviorOutputNode : BehaviorNode, IFuzzyBrain
 {
     public SocketInput movementInput;
     public SocketInput signalInput;
 
-    private IOutput movementValue;
-    private IOutput signalValue;
-
     public override void Setup()
     {
-        movementInput.connectionType = ConnectionType.Single;
-        signalInput.connectionType = ConnectionType.Single;
-
-        Register(movementInput);
-        Register(signalInput);
-
+        RegisterInput(movementInput, SocketType.Movement);
+        RegisterInput(signalInput, SocketType.Color);
         SetHeader("behavior");
-
-        OnConnectionEvent += OnConnection;
-        OnDisconnectEvent += OnDisconnect;
     }
 
-    public void OnConnection(SocketInput input, IOutput output)
+    // With nothing connected a fuzzy stands still and keeps its color.
+    public FuzzyDecision Decide(FuzzySenses senses)
     {
-        if (input == movementInput) { movementValue = output; movementValue.ValueUpdated += UpdateFuzziesMovement; }
-        if (input == signalInput) { signalValue = output; signalValue.ValueUpdated += UpdateFuzziesSignal; }
+        return new FuzzyDecision
+        {
+            movement = (MovementType)(Read(movementInput, senses) ?? (int)MovementType.Idle),
+            color = (Signal)(Read(signalInput, senses) ?? (int)senses.ownColor),
+        };
     }
 
-    public void OnDisconnect(SocketInput input, IOutput output)
-    {
-        if (input == movementInput) { movementValue.ValueUpdated -= UpdateFuzziesMovement; movementValue = null; }
-        if (input == signalInput) { signalValue.ValueUpdated -= UpdateFuzziesSignal; signalValue = null; }
-    }
-
-    private void UpdateFuzziesMovement()
-    {
-        if (movementValue == null) return;
-
-        FlowData<MovementType> flowData = movementValue.GetValue<FlowData<MovementType>>();
-        if (flowData == null) return;
-
-        flowData.fuzzy.currentMovement = flowData.data;
-    }
-
-    private void UpdateFuzziesSignal()
-    {
-        if (signalValue == null) return;
-
-        FlowData<Signal> flowData = signalValue.GetValue<FlowData<Signal>>();
-        if (flowData == null) return;
-
-        flowData.fuzzy.signal = flowData.data;
-    }
+    protected override int? Compute(FuzzySenses senses) => null;
 }

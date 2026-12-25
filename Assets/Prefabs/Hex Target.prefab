@@ -253,8 +253,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deba1bdd9f77dc540a1cbdd4911736f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetCount: 2
+  targetType: 0
   targetText: {fileID: 3156517014325774813}
+  outline: {fileID: 714368822857945520}
+  fill: {fileID: 7929145369471110725}
 --- !u!1 &8523905482560916181
 GameObject:
   m_ObjectHideFlags: 0

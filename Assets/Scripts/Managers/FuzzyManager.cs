@@ -1,133 +1,164 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using static BehaviorTypes;
 
+/// <summary>
+/// Spawns a level's fuzzies and targets and runs the simulation. Physics is stepped by hand, so the
+/// same graph always gives the same result, whatever the frame rate or simulation speed.
+/// </summary>
 public class FuzzyManager : MonoBehaviour
 {
-    public static FuzzyManager instance;
+    public const float StepTime = 0.02f;
 
-    public List<Fuzzy> allFuzzies = new List<Fuzzy>();
-    public GameObject fuzziesParent;
-    public GameObject startButton;
-    public GameObject resetButton;
+    [SerializeField] private Fuzzy fuzzyPrefab;
+    [SerializeField] private Target stayTargetPrefab;
+    [SerializeField] private Target onceTargetPrefab;
 
-    public UnityEvent<Fuzzy> startSimulation;
-    public UnityEvent resetSimulation;
-    public UnityEvent<Fuzzy> simulationUpdate;
+    private readonly List<Fuzzy> fuzzies = new List<Fuzzy>();
+    private readonly List<Target> targets = new List<Target>();
+    private readonly List<FuzzyDecision> decisions = new List<FuzzyDecision>();
+    private readonly List<Signal> startColors = new List<Signal>();
+    private LevelDefinition level;
+    private IFuzzyBrain brain;
 
-    private bool runningSimulation;
-    private GameObject fuzziesSnapshot;
+    public event Action Won;
+    public event Action<Fuzzy> Recolored;
+
+    public IReadOnlyList<Fuzzy> Fuzzies => fuzzies;
+    public IReadOnlyList<Signal> StartColors => startColors;
+    public bool IsRunning { get; private set; }
+    public bool HasWon { get; private set; }
+    public float ElapsedTime { get; private set; }
+
+    /// <summary>Simulation steps per fixed update: 1 is normal speed.</summary>
+    public int Speed { get; set; } = 1;
 
     private void Awake()
     {
-        if (instance != null && instance != this)
-        {
-            Destroy(this);
-            return;
-        }
-        else
-        {
-            instance = this;
-        }
+        Physics2D.simulationMode = SimulationMode2D.Script;
     }
 
-    // Start is called before the first frame update
-    void Start()
+    private void Update()
     {
-        OnLevelLoad();
-    }
+        if (level == null || !level.canRecolor || IsRunning || HasWon) { return; }
+        if (!Input.GetMouseButtonDown(0)) { return; }
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) { return; }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    private void FixedUpdate()
-    {
-        if (runningSimulation)
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        foreach (Collider2D hit in Physics2D.OverlapPointAll(mousePos))
         {
-            foreach (Fuzzy fuzzy in allFuzzies)
+            if (hit.TryGetComponent(out Fuzzy fuzzy))
             {
-                simulationUpdate.Invoke(fuzzy);
+                SetStartColor(fuzzies.IndexOf(fuzzy), fuzzy.signal.Next());
+                Recolored?.Invoke(fuzzy);
+                return;
             }
         }
     }
 
-    public void StartSimulation()
+    private void FixedUpdate()
     {
-        runningSimulation = true;
-        RecordFuzzyState();
+        for (int i = 0; i < Speed && IsRunning; i++) { Step(); }
+    }
 
-        EnableFuzzySimulation();
-        foreach (Fuzzy fuzzy in allFuzzies)
+    public void LoadLevel(LevelDefinition definition)
+    {
+        Clear();
+        level = definition;
+        foreach (FuzzySpawn spawn in level.fuzzies)
         {
-            startSimulation.Invoke(fuzzy);
+            fuzzies.Add(Instantiate(fuzzyPrefab, transform));
+            startColors.Add(spawn.color);
         }
+        foreach (TargetSpawn spawn in level.targets)
+        {
+            Target prefab = spawn.type == Target.TargetType.Once ? onceTargetPrefab : stayTargetPrefab;
+            Target target = Instantiate(prefab, transform);
+            target.Setup(spawn);
+            targets.Add(target);
+        }
+        ResetSimulation();
+    }
 
-        startButton.SetActive(false);
-        resetButton.SetActive(true);
+    public void SetStartColor(int index, Signal color)
+    {
+        startColors[index] = color;
+        fuzzies[index].signal = color;
+    }
+
+    public void StartSimulation(IFuzzyBrain fuzzyBrain)
+    {
+        ResetSimulation();
+        brain = fuzzyBrain;
+        IsRunning = true;
     }
 
     public void ResetSimulation()
     {
-        runningSimulation = false;
-        RestoreFuzzyState();
-
-        DisableFuzzySimulation();
-        resetSimulation.Invoke();
-
-        resetButton.SetActive(false);
-        startButton.SetActive(true);
-    }
-
-    private void OnLevelLoad()
-    {
-        Fuzzy.movementSpeed = 1;
-        UpdateFuzziesList(fuzziesParent.transform);
-        DisableFuzzySimulation();
-    }
-
-    private void RecordFuzzyState()
-    {
-        if (fuzziesSnapshot != null)
+        IsRunning = false;
+        HasWon = false;
+        ElapsedTime = 0f;
+        for (int i = 0; i < fuzzies.Count; i++)
         {
-            Destroy(fuzziesSnapshot);
+            fuzzies[i].Place(level.fuzzies[i].position, startColors[i]);
         }
-        fuzziesSnapshot = Instantiate(fuzziesParent);
-        fuzziesSnapshot.name = "Fuzzies Snapshot";
-        fuzziesSnapshot.SetActive(false);
+        Physics2D.SyncTransforms();
+        foreach (Target target in targets) { target.ResetState(); }
     }
 
-    private void RestoreFuzzyState()
+    /// <summary>Advances the simulation by one step.</summary>
+    public void Step()
     {
-        Destroy(fuzziesParent);
-        fuzziesParent = Instantiate(fuzziesSnapshot);
-        fuzziesParent.name = "Fuzzies";
-        fuzziesParent.SetActive(true);
-        UpdateFuzziesList(fuzziesParent.transform);
-    }
-
-    public void UpdateFuzziesList(Transform parent)
-    {
-        allFuzzies.Clear();
-        parent.GetComponentsInChildren(allFuzzies);
-    }
-
-    public void DisableFuzzySimulation()
-    {
-        foreach (Fuzzy fuzzy in allFuzzies)
+        // Every fuzzy decides from the same snapshot, so the result does not depend on their order.
+        decisions.Clear();
+        foreach (Fuzzy fuzzy in fuzzies)
         {
-            fuzzy.GetComponent<Fuzzy>().isSimulating = false;
+            var senses = new FuzzySenses(fuzzy, fuzzy.FindClosest(fuzzies));
+            decisions.Add(brain.Decide(senses));
         }
+        for (int i = 0; i < fuzzies.Count; i++) { fuzzies[i].Apply(decisions[i]); }
+        foreach (Fuzzy fuzzy in fuzzies) { fuzzy.UpdateVelocity(fuzzies, StepTime); }
+
+        Physics2D.Simulate(StepTime);
+        ElapsedTime += StepTime;
+
+        bool allFilled = targets.Count > 0;
+        foreach (Target target in targets)
+        {
+            target.Evaluate();
+            allFilled &= target.IsFilled;
+        }
+        if (allFilled) { Win(); }
     }
 
-    public void EnableFuzzySimulation()
+    private void Win()
     {
-        foreach (Fuzzy fuzzy in allFuzzies)
+        IsRunning = false;
+        HasWon = true;
+        foreach (Fuzzy fuzzy in fuzzies)
         {
-            fuzzy.GetComponent<Fuzzy>().isSimulating = true;
+            fuzzy.Stop();
+            fuzzy.Celebrate(3f);
         }
+        Won?.Invoke();
+    }
+
+    private void Clear()
+    {
+        IsRunning = false;
+        foreach (Fuzzy fuzzy in fuzzies) { Remove(fuzzy.gameObject); }
+        foreach (Target target in targets) { Remove(target.gameObject); }
+        fuzzies.Clear();
+        targets.Clear();
+        startColors.Clear();
+    }
+
+    // Destroy waits until the end of the frame; switching off first takes the collider out at once.
+    private static void Remove(GameObject item)
+    {
+        item.SetActive(false);
+        Destroy(item);
     }
 }

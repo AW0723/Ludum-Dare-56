@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
+  m_Name: May I Have This Dance
+  m_EditorClassIdentifier: 
+  title: May I Have This Dance
+  hint: Walk over first. Then dance.
+  fuzzies:
+  - position: {x: 10.5, y: 1.5}
+    color: 0
+  - position: {x: -11, y: 5}
+    color: 0
+  - position: {x: -0.5, y: 5.5}
+    color: 0
+  targets:
+  - type: 1
+    count: 1
+    position: {x: -5.4, y: 2.8}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: -8, y: 4.8}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: 3.3, y: 2.8}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: -1, y: 1.4}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  allowedNodes: 00000000010000000200000003000000040000000800000009000000
+  canRecolor: 0
+  par: 4
+  startingGraph: {fileID: 0}

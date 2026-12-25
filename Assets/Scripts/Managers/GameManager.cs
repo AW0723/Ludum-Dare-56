@@ -1,70 +1,108 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using static BehaviorTypes;
 
+/// <summary>Runs one level: connects the node editor, the simulation and the HUD.</summary>
 public class GameManager : MonoBehaviour
 {
-    public GameObject targetsParent;
-    public GameObject levelCompleteContainer;
-    public GameObject nextLevelButton;
+    [SerializeField] private FuzzyManager fuzzyManager;
+    [SerializeField] private BehaviorNodeEditor nodeEditor;
+    [SerializeField] private GameHud hud;
 
-    private List<Target> allTargets = new List<Target>();
+    private LevelDefinition level;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
-        AddTargetsToList(targetsParent.transform);
-        levelCompleteContainer.SetActive(false);
-        nextLevelButton.SetActive(false);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (AllTargetsFilled())
+        level = LevelManager.Current;
+        fuzzyManager.LoadLevel(level);
+        Signal[] savedColors = LevelProgress.GetColors(level);
+        for (int i = 0; savedColors != null && i < savedColors.Length; i++)
         {
-            if (HasNextScene())
-            {
-                levelCompleteContainer.SetActive(true);
-                nextLevelButton.SetActive(true);
-            }
-            else
-            {
-                levelCompleteContainer.SetActive(true);
-                nextLevelButton.SetActive(false);
-            }
+            fuzzyManager.SetStartColor(i, savedColors[i]);
         }
+
+        nodeEditor.Open(level, LevelProgress.GetGraph(level));
+        nodeEditor.Changed += OnGraphChanged;
+        fuzzyManager.Won += OnWon;
+        fuzzyManager.Recolored += OnRecolored;
+
+        hud.RunClicked += ToggleRun;
+        hud.SpeedClicked += CycleSpeed;
+        hud.ClearClicked += ClearGraph;
+        hud.MenuClicked += Leave;
+        hud.NextClicked += LevelManager.PlayNext;
+        hud.KeepPlayingClicked += ResetSimulation;
+        hud.ShowLevel(LevelManager.CurrentIndex, level);
+        OnGraphChanged();
     }
 
-    public void LoadNextLevel()
+    private void Update()
     {
-        int nextScene = SceneManager.GetActiveScene().buildIndex + 1;
-        if (HasNextScene())
+        hud.ShowTime(fuzzyManager.ElapsedTime);
+        if (nodeEditor.IsTyping) { return; }
+        if (Input.GetKeyDown(KeyCode.Space)) { ToggleRun(); }
+        if (Input.GetKeyDown(KeyCode.Escape)) { Leave(); }
+    }
+
+    private void ToggleRun()
+    {
+        if (fuzzyManager.HasWon) { return; }
+        if (fuzzyManager.IsRunning) { ResetSimulation(); }
+        else { StartSimulation(); }
+    }
+
+    private void StartSimulation()
+    {
+        if (!nodeEditor.OutputIsConnected)
         {
-            SceneManager.LoadScene(nextScene);
+            hud.ShowMessage("Drag a wire from a node into the behavior box first!");
+            return;
         }
+        SaveAttempt();
+        nodeEditor.SetLocked(true);
+        fuzzyManager.StartSimulation(nodeEditor.Brain);
+        hud.ShowRunning(true);
+        Sound.Play("run");
     }
 
-    private bool HasNextScene()
+    private void ResetSimulation()
     {
-        return SceneManager.GetActiveScene().buildIndex < SceneManager.sceneCountInBuildSettings - 1;
+        fuzzyManager.ResetSimulation();
+        nodeEditor.SetLocked(false);
+        hud.ShowRunning(false);
+        Sound.Play("reset");
     }
 
-    public bool AllTargetsFilled()
+    private void CycleSpeed()
     {
-        foreach (var target in allTargets)
-        {
-            if (!target.IsFilled())
-            {
-                return false;
-            }
-        }
-        return true;
+        fuzzyManager.Speed = fuzzyManager.Speed >= 4 ? 1 : fuzzyManager.Speed * 2;
+        hud.ShowSpeed(fuzzyManager.Speed);
     }
 
-    private void AddTargetsToList(Transform parent)
+    private void ClearGraph()
     {
-        parent.GetComponentsInChildren(allTargets);
+        if (fuzzyManager.IsRunning) { return; }
+        LevelProgress.ClearAttempt(level);
+        nodeEditor.Open(level, "");
+        OnGraphChanged();
     }
+
+    private void Leave()
+    {
+        SaveAttempt();
+        LevelManager.OpenMenu();
+    }
+
+    private void OnWon()
+    {
+        int nodes = nodeEditor.NodeCount;
+        LevelProgress.SetSolved(level, nodes);
+        hud.ShowComplete(level, nodes, fuzzyManager.ElapsedTime, LevelManager.HasNext);
+        Sound.Play("win");
+    }
+
+    private void OnGraphChanged() => hud.ShowNodeCount(nodeEditor.NodeCount, level.par);
+
+    private void OnRecolored(Fuzzy fuzzy) => Sound.Play("pop");
+
+    private void SaveAttempt() => LevelProgress.SaveAttempt(level, nodeEditor.Graph.ExportJson(), fuzzyManager.StartColors);
 }

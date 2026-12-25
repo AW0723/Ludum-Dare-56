@@ -469,5 +469,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetType: 1
-  targetCount: 1
   targetText: {fileID: 1017691412938214355}
+  outline: {fileID: 4500984442930643092}
+  fill: {fileID: 6167755789096931394}
