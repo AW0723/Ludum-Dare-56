@@ -49,6 +49,8 @@ namespace RuntimeNodeEditor
         //  ISocketPointerListener
         public event Action<SocketOutput>                   OnOutputSocketDragStartEvent;
         public event Action<SocketInput>                    OnOutputSocketDragDropEvent;
+        public event Action<SocketInput>                    OnInputSocketDragStartEvent;
+        public event Action<SocketOutput>                   OnInputSocketDragDropEvent;
         public event Action<SocketInput, PointerEventData>  OnInputSocketClickEvent;
         public event Action<SocketOutput, PointerEventData> OnOutputSocketClickEvent;
         
@@ -60,6 +62,16 @@ namespace RuntimeNodeEditor
         public void InvokeOutputSocketDragDropTo(SocketInput input)
         {
             OnOutputSocketDragDropEvent?.Invoke(input);
+        }
+
+        public void InvokeSocketDragFrom(SocketInput input)
+        {
+            OnInputSocketDragStartEvent?.Invoke(input);
+        }
+
+        public void InvokeInputSocketDragDropTo(SocketOutput output)
+        {
+            OnInputSocketDragDropEvent?.Invoke(output);
         }
 
         public void InvokeInputSocketClick(SocketInput input, PointerEventData eventData)
@@ -110,11 +122,15 @@ namespace RuntimeNodeEditor
     {
         event Action<SocketOutput>                          OnOutputSocketDragStartEvent;
         event Action<SocketInput>                           OnOutputSocketDragDropEvent;
+        event Action<SocketInput>                           OnInputSocketDragStartEvent;
+        event Action<SocketOutput>                          OnInputSocketDragDropEvent;
         event Action<SocketInput, PointerEventData>         OnInputSocketClickEvent;
         event Action<SocketOutput, PointerEventData>        OnOutputSocketClickEvent;
 
         void InvokeSocketDragFrom(SocketOutput output);
         void InvokeOutputSocketDragDropTo(SocketInput input);
+        void InvokeSocketDragFrom(SocketInput input);
+        void InvokeInputSocketDragDropTo(SocketOutput output);
         void InvokeInputSocketClick(SocketInput input, PointerEventData eventData);
         void InvokeOutputSocketClick(SocketOutput output, PointerEventData eventData);
     }

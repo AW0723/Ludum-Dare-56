@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Safe Distance
   m_EditorClassIdentifier: 
   title: Safe Distance
-  hint: Click the number in the radius node to change it. The arena is 27 steps wide.
+  hint: They are too close for comfort. How far is far enough? Watch the circles.
+  help: When a fuzzy is in the radius, move away. Otherwise do nothing. A radius
+    of 5 works.
   fuzzies:
   - position: {x: 1.85, y: 4.8}
     color: 0

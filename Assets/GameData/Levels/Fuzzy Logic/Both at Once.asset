@@ -13,42 +13,38 @@ MonoBehaviour:
   m_Name: Both at Once
   m_EditorClassIdentifier: 
   title: Both at Once
-  hint: 'Final lesson: "not" flips an answer, and "and / or" combines two.'
+  hint: 'New: "and" is only true when both answers are true. Here, a fuzzy must be
+    green and have company.'
+  help: When both are true, move towards. Otherwise move away.
   fuzzies:
-  - position: {x: -1.5, y: 1}
+  - position: {x: 5.5, y: 3.5}
     color: 0
-  - position: {x: 10, y: 4.5}
-    color: 0
-  - position: {x: 2.5, y: 2.5}
-    color: 0
-  - position: {x: -1, y: 3}
+  - position: {x: 7.5, y: 4.5}
+    color: 1
+  - position: {x: -8.5, y: 3.5}
+    color: 1
+  - position: {x: 1, y: 3.5}
     color: 0
   targets:
   - type: 0
     count: 1
-    position: {x: -7.2, y: 3.9}
-    scale: 1.2
+    position: {x: 2.2, y: 1.9}
+    scale: 1.5
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -10.5, y: 6.4}
-    scale: 1.2
+    position: {x: 0.2, y: 0.9}
+    scale: 1.5
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -3.3, y: 3.2}
-    scale: 1.2
+    position: {x: -4.3, y: 5.6}
+    scale: 1.5
     needsColor: 0
     color: 0
-  - type: 1
-    count: 1
-    position: {x: 0.8, y: 2.8}
-    scale: 1.41
-    needsColor: 0
-    color: 0
-  allowedNodes: 000000000100000002000000030000000400000005000000060000000b0000000c000000
-  canRecolor: 1
+  allowedNodes: 0000000001000000
+  canRecolor: 0
   par: 7
-  startingGraph: {fileID: 0}
+  startingGraph: {fileID: 4900000, guid: c0c98356b399c584191fa8185158e77e, type: 3}

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: May I Have This Dance
   hint: Walk over first. Then dance.
+  help: When a fuzzy is in the radius, orbit clockwise. Otherwise move towards. A
+    radius of 5 works.
   fuzzies:
   - position: {x: 10.5, y: 1.5}
     color: 0

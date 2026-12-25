@@ -1,0 +1,82 @@
+{
+    "nodes": [
+        {
+            "id": "a3527ce1-b6d5-4b42-b193-d8eb5849f60e",
+            "values": [],
+            "posX": 330.0,
+            "posY": 20.0,
+            "path": "Nodes/BehaviorOutputNode",
+            "inputSocketIds": [
+                "ea9853d3-dee7-4522-a955-6ea552793003",
+                "b2c17907-74f0-4072-a375-6efecbeab23b"
+            ],
+            "outputSocketIds": []
+        },
+        {
+            "id": "8555ae44-42d9-47c5-bbc8-648f0cb91bbd",
+            "values": [
+                {
+                    "key": "choice",
+                    "value": "0"
+                }
+            ],
+            "posX": 100.0,
+            "posY": 20.0,
+            "path": "Nodes/SwitchNode",
+            "inputSocketIds": [
+                "d7525324-1937-4668-8cd7-af0babe2f44a",
+                "3aad0eeb-5913-4455-9501-f563df67862e",
+                "b44fcee4-d7b7-4f81-886f-08e881c73e01"
+            ],
+            "outputSocketIds": [
+                "07b8d108-7d1c-4ec8-996d-0e803551c091"
+            ]
+        },
+        {
+            "id": "2667bd5c-2531-4b07-bcd3-69438698f143",
+            "values": [
+                {
+                    "key": "choice",
+                    "value": "2"
+                }
+            ],
+            "posX": -130.0,
+            "posY": 20.0,
+            "path": "Nodes/SignalIsNode",
+            "inputSocketIds": [
+                "2984d3ff-0873-4a9b-9fd9-9d2f002a1de0"
+            ],
+            "outputSocketIds": [
+                "2956c02b-af91-4176-823d-ce2d5f123465"
+            ]
+        },
+        {
+            "id": "b34f51fc-ecf1-440f-929b-3c4f73989fd7",
+            "values": [],
+            "posX": -360.0,
+            "posY": 20.0,
+            "path": "Nodes/NeighbourSignalNode",
+            "inputSocketIds": [],
+            "outputSocketIds": [
+                "3ae29735-bf84-4400-a55e-1933fd58006d"
+            ]
+        }
+    ],
+    "connections": [
+        {
+            "id": "76e76302-2e33-4a65-9ae8-6e2189aa7df9",
+            "outputSocketId": "3ae29735-bf84-4400-a55e-1933fd58006d",
+            "inputSocketId": "2984d3ff-0873-4a9b-9fd9-9d2f002a1de0"
+        },
+        {
+            "id": "a5a0e5ca-26e9-49cc-ac3b-343e10ddcfa0",
+            "outputSocketId": "2956c02b-af91-4176-823d-ce2d5f123465",
+            "inputSocketId": "d7525324-1937-4668-8cd7-af0babe2f44a"
+        },
+        {
+            "id": "f6b6a9d2-782d-4b66-9cf5-df990e675eba",
+            "outputSocketId": "07b8d108-7d1c-4ec8-996d-0e803551c091",
+            "inputSocketId": "ea9853d3-dee7-4522-a955-6ea552793003"
+        }
+    ]
+}

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Blushing
   m_EditorClassIdentifier: 
   title: Blushing
-  hint: Fuzzies can now change their own color! Colored targets only count fuzzies
-    of that color. Leave a switch input empty to change nothing.
+  hint: Now you build it. Set the dropdown on the switch to Color. An empty switch
+    input changes nothing.
+  help: 'Wire "move towards" into movement. For color, use a switch set to Color:
+    when a fuzzy is in a radius of 3, turn green.'
   fuzzies:
   - position: {x: 1.5, y: 5.5}
     color: 0

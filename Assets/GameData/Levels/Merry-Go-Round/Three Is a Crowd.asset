@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Three Is a Crowd
   hint: Clockwise or counterclockwise? It matters.
+  help: Wire "orbit clockwise" straight into movement.
   fuzzies:
   - position: {x: -6.5, y: -0.5}
     color: 0

@@ -7,7 +7,7 @@ public static class LevelManager
     public const string GameScene = "Game";
 
     // A player who is stuck can leave this many levels unsolved and still move on.
-    private const int SkipsAllowed = 2;
+    private const int SkipsAllowed = 3;
 
     private static LevelCatalog catalog;
 
@@ -15,6 +15,8 @@ public static class LevelManager
     public static int CurrentIndex { get; private set; }
     public static LevelDefinition Current => Catalog.Levels[CurrentIndex];
     public static bool HasNext => CurrentIndex < Catalog.Levels.Count - 1;
+
+    public static bool CanSkip => HasNext && IsUnlocked(CurrentIndex + 1);
 
     public static bool IsUnlocked(int index)
     {

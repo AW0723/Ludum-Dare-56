@@ -28,6 +28,8 @@ public class LevelDefinition : ScriptableObject
 {
     public string title;
     [TextArea(2, 6)] public string hint;
+    [Tooltip("Shown when the player asks for help. It may give the solution away.")]
+    [TextArea(2, 6)] public string help;
     public List<FuzzySpawn> fuzzies = new List<FuzzySpawn>();
     public List<TargetSpawn> targets = new List<TargetSpawn>();
     [Tooltip("Nodes the player may add. The behavior output is always there.")]

@@ -10,38 +10,45 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
-  m_Name: Not That Close
+  m_Name: Tag, You Are It
   m_EditorClassIdentifier: 
-  title: Not That Close
-  hint: 'Fuzzies have evolved: they can now detect another fuzzy in a given range!
-    A switch picks between two behaviors.'
+  title: Tag, You Are It
+  hint: After they meet, nothing is the same.
+  help: Turn red when a fuzzy is in a radius of 3. Red fuzzies move away, the others
+    move towards.
   fuzzies:
-  - position: {x: -3.31, y: 4.6}
+  - position: {x: -3, y: 3.5}
     color: 0
-  - position: {x: 3.25, y: 1.13}
+  - position: {x: 3.5, y: 3}
     color: 0
-  - position: {x: -9.93, y: 4.64}
+  - position: {x: 10.5, y: 3.5}
     color: 0
   targets:
   - type: 0
     count: 1
-    position: {x: -2.08, y: 3.35}
+    position: {x: -6, y: 2.5}
     scale: 1.2
+    needsColor: 1
+    color: 2
+  - type: 0
+    count: 1
+    position: {x: -10.5, y: 6}
+    scale: 1.2
+    needsColor: 1
+    color: 2
+  - type: 1
+    count: 1
+    position: {x: 1.1, y: 3}
+    scale: 1.41
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -4.86, y: 4.59}
+    position: {x: -1.1, y: 2.8}
     scale: 1.2
     needsColor: 0
     color: 0
-  - type: 0
-    count: 1
-    position: {x: -8.32, y: 4.61}
-    scale: 1.2
-    needsColor: 0
-    color: 0
-  allowedNodes: 0000000001000000020000000300000004000000
+  allowedNodes: 0000000001000000020000000300000004000000050000000600000007000000
   canRecolor: 0
-  par: 3
-  startingGraph: {fileID: 4900000, guid: 4251a2eac689a5e4fafcccb685801f06, type: 3}
+  par: 8
+  startingGraph: {fileID: 0}

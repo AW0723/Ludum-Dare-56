@@ -29,9 +29,10 @@ public class GameManager : MonoBehaviour
         hud.SpeedClicked += CycleSpeed;
         hud.ClearClicked += ClearGraph;
         hud.MenuClicked += Leave;
+        hud.SkipClicked += Skip;
         hud.NextClicked += LevelManager.PlayNext;
         hud.KeepPlayingClicked += ResetSimulation;
-        hud.ShowLevel(LevelManager.CurrentIndex, level);
+        hud.ShowLevel(LevelManager.CurrentIndex, level, LevelManager.CanSkip);
         OnGraphChanged();
     }
 
@@ -90,6 +91,12 @@ public class GameManager : MonoBehaviour
     {
         SaveAttempt();
         LevelManager.OpenMenu();
+    }
+
+    private void Skip()
+    {
+        SaveAttempt();
+        LevelManager.PlayNext();
     }
 
     private void OnWon()

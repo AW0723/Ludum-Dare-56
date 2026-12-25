@@ -10,39 +10,47 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
-  m_Name: It Is Catching
+  m_Name: Red Flags
   m_EditorClassIdentifier: 
-  title: It Is Catching
-  hint: Fuzzies can now see the color of the closest fuzzy. Colors can spread!
+  title: Red Flags
+  hint: Some company is best avoided.
+  help: Wire "closest color" into "color is" red. When true, move away. Otherwise
+    move towards.
   fuzzies:
-  - position: {x: -8.5, y: 6}
+  - position: {x: 0.5, y: 2.5}
     color: 0
-  - position: {x: -10.5, y: -0.5}
+  - position: {x: 4.5, y: -0.5}
+    color: 2
+  - position: {x: 7, y: 1.5}
     color: 0
-  - position: {x: 10.5, y: 5}
-    color: 0
-  - position: {x: 0, y: 4.5}
+  - position: {x: -4.5, y: 4.5}
     color: 2
   targets:
   - type: 0
     count: 1
-    position: {x: 3.4, y: 4.6}
+    position: {x: 12.2, y: 5.9}
     scale: 1.2
-    needsColor: 1
-    color: 2
+    needsColor: 0
+    color: 0
   - type: 0
     count: 1
-    position: {x: -7, y: 3.7}
+    position: {x: 8.9, y: -0.7}
     scale: 1.2
-    needsColor: 1
-    color: 2
+    needsColor: 0
+    color: 0
   - type: 0
     count: 1
-    position: {x: -9.6, y: 2.3}
+    position: {x: 4.8, y: 0.9}
     scale: 1.2
-    needsColor: 1
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: -2.3, y: 3.6}
+    scale: 1.41
+    needsColor: 0
     color: 0
   allowedNodes: 000000000100000002000000030000000400000005000000060000000a000000
   canRecolor: 0
-  par: 4
+  par: 5
   startingGraph: {fileID: 0}

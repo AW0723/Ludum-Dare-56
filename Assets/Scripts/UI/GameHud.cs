@@ -17,6 +17,8 @@ public class GameHud : MonoBehaviour
     [SerializeField] private Button speedButton;
     [SerializeField] private Button clearButton;
     [SerializeField] private Button menuButton;
+    [SerializeField] private Button helpButton;
+    [SerializeField] private TMP_Text helpLabel;
 
     [Header("Level complete")]
     [SerializeField] private GameObject completePanel;
@@ -32,10 +34,14 @@ public class GameHud : MonoBehaviour
     public event Action SpeedClicked;
     public event Action ClearClicked;
     public event Action MenuClicked;
+    public event Action SkipClicked;
     public event Action NextClicked;
     public event Action KeepPlayingClicked;
 
     private string levelHint;
+    private string levelHelp;
+    private bool canSkip;
+    private bool helpShown;
     private float messageUntil;
 
     private void Awake()
@@ -44,6 +50,7 @@ public class GameHud : MonoBehaviour
         speedButton.onClick.AddListener(() => SpeedClicked?.Invoke());
         clearButton.onClick.AddListener(() => ClearClicked?.Invoke());
         menuButton.onClick.AddListener(() => MenuClicked?.Invoke());
+        helpButton.onClick.AddListener(OnHelpClicked);
         completeMenuButton.onClick.AddListener(() => MenuClicked?.Invoke());
         nextButton.onClick.AddListener(() => NextClicked?.Invoke());
         keepPlayingButton.onClick.AddListener(() => KeepPlayingClicked?.Invoke());
@@ -61,12 +68,30 @@ public class GameHud : MonoBehaviour
         }
     }
 
-    public void ShowLevel(int index, LevelDefinition level)
+    public void ShowLevel(int index, LevelDefinition level, bool skippable)
     {
         levelNumber.text = (index + 1).ToString();
         title.text = level.title;
         levelHint = level.hint;
+        levelHelp = level.help;
+        canSkip = skippable;
         hint.text = levelHint;
+    }
+
+    // The first click shows a clearer hint, after that the button offers to move on.
+    private void OnHelpClicked()
+    {
+        if (helpShown)
+        {
+            SkipClicked?.Invoke();
+            return;
+        }
+        helpShown = true;
+        levelHint = levelHelp;
+        hint.text = levelHint;
+        messageUntil = 0f;
+        helpLabel.text = "Skip";
+        helpButton.gameObject.SetActive(canSkip);
     }
 
     public void ShowMessage(string message)

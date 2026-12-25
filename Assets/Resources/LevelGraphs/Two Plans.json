@@ -1,0 +1,64 @@
+{
+    "nodes": [
+        {
+            "id": "d2f6192f-89f7-4f73-80f0-9f4b131e4d63",
+            "values": [],
+            "posX": 330.0,
+            "posY": 20.0,
+            "path": "Nodes/BehaviorOutputNode",
+            "inputSocketIds": [
+                "162ae40d-ab28-4a90-ae88-d6befa5ce0eb",
+                "481808c9-4420-4920-b61a-5751e8560c1e"
+            ],
+            "outputSocketIds": []
+        },
+        {
+            "id": "3b3bf4fd-b364-4574-b11e-331e38f09297",
+            "values": [
+                {
+                    "key": "choice",
+                    "value": "0"
+                }
+            ],
+            "posX": 100.0,
+            "posY": 20.0,
+            "path": "Nodes/SwitchNode",
+            "inputSocketIds": [
+                "42c79324-2040-4b75-944c-33c551ad849f",
+                "4a375eed-b14f-4f35-832d-72e83493dfac",
+                "374c1376-e476-4927-bc19-621297d03ebc"
+            ],
+            "outputSocketIds": [
+                "586ffc67-1daf-43aa-9e00-5de8a1fab5fe"
+            ]
+        },
+        {
+            "id": "2bb0d0e5-2f6b-481a-9b81-a003a104ba20",
+            "values": [
+                {
+                    "key": "radius",
+                    "value": "4"
+                }
+            ],
+            "posX": -130.0,
+            "posY": 20.0,
+            "path": "Nodes/HasFriendInRadiusNode",
+            "inputSocketIds": [],
+            "outputSocketIds": [
+                "4d9a7efd-1f96-4dc7-9b8d-129fe8e5cb0c"
+            ]
+        }
+    ],
+    "connections": [
+        {
+            "id": "11d4706a-5e1d-455f-acef-866f43fcde49",
+            "outputSocketId": "4d9a7efd-1f96-4dc7-9b8d-129fe8e5cb0c",
+            "inputSocketId": "42c79324-2040-4b75-944c-33c551ad849f"
+        },
+        {
+            "id": "8ea4c530-87bd-4a5e-ba4b-b47971e1c312",
+            "outputSocketId": "586ffc67-1daf-43aa-9e00-5de8a1fab5fe",
+            "inputSocketId": "162ae40d-ab28-4a90-ae88-d6befa5ce0eb"
+        }
+    ]
+}

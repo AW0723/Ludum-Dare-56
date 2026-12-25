@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Wallflower
   hint: Only some of them feel like dancing.
+  help: When the color is green, orbit clockwise. Otherwise move away. Only one fuzzy
+    is green.
   fuzzies:
   - position: {x: -6.5, y: 5}
     color: 0

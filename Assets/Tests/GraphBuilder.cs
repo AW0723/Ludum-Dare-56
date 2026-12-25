@@ -6,7 +6,8 @@ using static BehaviorTypes;
 
 /// <summary>
 /// Builds real node graphs from short text, for example "sw(near(3),away,toward)".
-/// An underscore is an input left empty; repeated parts share one node.
+/// An underscore is an input left empty; repeated parts share one node. "swc" is a switch between
+/// colors, for when both of its inputs are empty.
 /// </summary>
 public class GraphBuilder
 {
@@ -68,10 +69,12 @@ public class GraphBuilder
                 Connect(args[1], logic.secondInput);
                 return logic.output;
             case "sw":
+            case "swc":
                 var sw = Make<SwitchNode>(NodeKind.Switch);
                 SocketOutput whenTrue = Build(args[1]);
                 SocketOutput whenFalse = Build(args[2]);
-                sw.dropdown.value = (int)(whenTrue != null ? whenTrue : whenFalse).socketType;
+                SocketOutput either = whenTrue != null ? whenTrue : whenFalse;
+                sw.dropdown.value = (int)(either != null ? either.socketType : name == "swc" ? SocketType.Color : SocketType.Movement);
                 Connect(args[0], sw.booleanInput);
                 Connect(args[1], sw.trueInput);
                 Connect(args[2], sw.falseInput);

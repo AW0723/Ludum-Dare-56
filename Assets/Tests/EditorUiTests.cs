@@ -46,6 +46,25 @@ public class EditorUiTests
     }
 
     [UnityTest]
+    public IEnumerator WireCanBeDraggedFromTheInputToo()
+    {
+        var output = (BehaviorOutputNode)editor.Brain;
+        var move = (MovementNode)editor.Graph.Create("Nodes/MoveTowardsClosestNode", new Vector2(-200f, 0f));
+        yield return null;
+        DragWire(output.movementInput, move.outputSocket);
+        Assert.That(output.movementInput.Connections.Single().output, Is.EqualTo(move.outputSocket));
+    }
+
+    [UnityTest]
+    public IEnumerator HelpButtonShowsTheClearerHint()
+    {
+        Button help = Object.FindObjectsOfType<Button>().Single(b => b.name == "Help Button");
+        help.onClick.Invoke();
+        yield return null;
+        Assert.That(Object.FindObjectsOfType<TMPro.TMP_Text>().Any(t => t.text == LevelManager.Current.help));
+    }
+
+    [UnityTest]
     public IEnumerator WireOfTheWrongTypeIsRefusedAndKeepsTheOldOne()
     {
         var output = (BehaviorOutputNode)editor.Brain;
@@ -75,12 +94,12 @@ public class EditorUiTests
             .Single(b => b.GetComponentInChildren<TMPro.TMP_Text>().text == label);
     }
 
-    private static void DragWire(SocketOutput from, SocketInput to)
+    private static void DragWire(Socket from, Socket to)
     {
         GameObject start = ObjectUnderPointer(from.handleImage.transform.position);
-        Assert.That(start.GetComponentInParent<SocketOutput>(), Is.EqualTo(from), "covered by " + start.name);
+        Assert.That(start.GetComponentInParent<Socket>(), Is.EqualTo(from), "covered by " + start.name);
         GameObject end = ObjectUnderPointer(to.handleImage.transform.position);
-        Assert.That(end.GetComponentInParent<SocketInput>(), Is.EqualTo(to), "covered by " + end.name);
+        Assert.That(end.GetComponentInParent<Socket>(), Is.EqualTo(to), "covered by " + end.name);
 
         var data = new PointerEventData(EventSystem.current)
         {

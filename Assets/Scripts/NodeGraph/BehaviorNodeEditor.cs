@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RuntimeNodeEditor;
 using TMPro;
 using UnityEngine;
@@ -27,6 +28,15 @@ public class BehaviorNodeEditor : NodeEditor
 
     /// <summary>Nodes the player used, not counting the behavior output.</summary>
     public int NodeCount => Graph.nodes.Count - 1;
+
+    /// <summary>Adds the radius of every "has fuzzy in radius" node to the list, each value once.</summary>
+    public void GetRadii(List<int> radii)
+    {
+        foreach (Node node in Graph.nodes)
+        {
+            if (node is HasFriendInRadiusNode sensor && !radii.Contains(sensor.Radius)) { radii.Add(sensor.Radius); }
+        }
+    }
 
     public bool IsTyping
     {

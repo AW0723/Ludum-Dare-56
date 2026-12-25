@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Getting Together
   m_EditorClassIdentifier: 
   title: Getting Together
-  hint: Fuzzies don't know what to do! Add a movement node and drag a wire from it
-    into the behavior box, then press Run. Hexagons show how many fuzzies must touch
-    them at once.
+  hint: Fuzzies don't know what to do! Click "move towards" on the left, drag a wire
+    from it into the behavior box, then press Run. Hexagons show how many fuzzies
+    must touch them at once.
+  help: Drag from the green square on "move towards" to the green "movement" square
+    on the behavior box. Then press Run.
   fuzzies:
   - position: {x: -0.79, y: 2.31}
     color: 0

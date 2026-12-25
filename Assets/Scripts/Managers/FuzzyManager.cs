@@ -82,6 +82,8 @@ public class FuzzyManager : MonoBehaviour
         ResetSimulation();
     }
 
+    public Fuzzy FindClosest(Fuzzy fuzzy) => fuzzy.FindClosest(fuzzies);
+
     public void SetStartColor(int index, Signal color)
     {
         startColors[index] = color;

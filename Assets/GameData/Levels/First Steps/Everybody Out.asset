@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Everybody Out
   hint: Glass walls stop a fuzzy, but it will still slide along them.
+  help: Wire "move away" into movement. The walls do the rest.
   fuzzies:
   - position: {x: 0.5, y: 2.5}
     color: 0

@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Conga Line
   m_EditorClassIdentifier: 
   title: Conga Line
-  hint: Someone has to lead, and someone has to follow.
+  hint: Someone has to lead, and everyone else has to follow.
+  help: 'When the color is green, move away. Otherwise move towards. Only one fuzzy
+    is green: the one at the end of the line.'
   fuzzies:
   - position: {x: 5.39, y: 4.05}
     color: 0

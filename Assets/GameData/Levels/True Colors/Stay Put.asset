@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Stay Put
   m_EditorClassIdentifier: 
   title: Stay Put
-  hint: Not everyone has to move.
+  hint: 'Now you build it: "my color" goes into "color is", and that goes into the
+    switch. Click fuzzies to color them.'
+  help: When the color is green, move away. Otherwise do nothing. Paint the second
+    and the fourth fuzzy green.
   fuzzies:
   - position: {x: 1.85, y: 3.59}
     color: 0

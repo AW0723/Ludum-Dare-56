@@ -10,45 +10,47 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
-  m_Name: Popular Kid
+  m_Name: Star Struck
   m_EditorClassIdentifier: 
-  title: Popular Kid
-  hint: It is not about who you are. It is about who you are next to.
+  title: Star Struck
+  hint: Some fuzzies are worth circling around.
+  help: Wire "closest color" into "color is" red. When true, orbit clockwise. Otherwise
+    move away.
   fuzzies:
-  - position: {x: 2.5, y: 2.5}
+  - position: {x: 11, y: 3.5}
     color: 2
-  - position: {x: -6.5, y: 4.5}
+  - position: {x: -5, y: 3.5}
     color: 2
-  - position: {x: -2.5, y: 5}
+  - position: {x: -7.5, y: -1}
     color: 0
-  - position: {x: 6, y: 2.5}
-    color: 0
+  - position: {x: 4.5, y: 2}
+    color: 2
   targets:
-  - type: 0
+  - type: 1
     count: 1
-    position: {x: -11.7, y: 3.7}
-    scale: 1.2
+    position: {x: -11.8, y: 5.9}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: 5.6, y: 0.2}
+    scale: 1.41
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -6.8, y: 2.5}
-    scale: 1.2
-    needsColor: 0
-    color: 0
-  - type: 0
-    count: 1
-    position: {x: -3.3, y: 2.5}
+    position: {x: 2.4, y: 1.2}
     scale: 1.2
     needsColor: 0
     color: 0
   - type: 1
     count: 1
-    position: {x: -9.8, y: 4.1}
+    position: {x: 9.5, y: 5.6}
     scale: 1.41
     needsColor: 0
     color: 0
-  allowedNodes: 000000000100000002000000030000000400000005000000060000000a000000
+  allowedNodes: 0000000001000000020000000300000004000000050000000600000008000000090000000a000000
   canRecolor: 0
   par: 5
   startingGraph: {fileID: 0}

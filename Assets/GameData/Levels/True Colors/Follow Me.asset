@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Follow Me
   m_EditorClassIdentifier: 
   title: Follow Me
-  hint: Fuzzies have evolved to recognize colors! Click a fuzzy to change its color
-    before you press Run.
+  hint: One of them has to run, and one has to follow.
+  help: When the color is green, move towards. Otherwise move away. Paint one fuzzy
+    green.
   fuzzies:
   - position: {x: 7.45, y: 4.8}
     color: 0

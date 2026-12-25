@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
+  m_Name: Back and Forth
+  m_EditorClassIdentifier: 
+  title: Back and Forth
+  hint: They have to be in four places, but there are only two of them.
+  help: Turn red when a fuzzy is in a radius of 3. Red fuzzies move away, the others
+    move towards. Start with both black.
+  fuzzies:
+  - position: {x: 5.06, y: 4.05}
+    color: 0
+  - position: {x: -3.15, y: 4.05}
+    color: 0
+  targets:
+  - type: 1
+    count: 1
+    position: {x: -1.5, y: 3.94}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: 7.17, y: 3.94}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: 3.27, y: 3.94}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  - type: 1
+    count: 1
+    position: {x: -5.28, y: 3.94}
+    scale: 1.41
+    needsColor: 0
+    color: 0
+  allowedNodes: 0000000001000000020000000300000004000000050000000600000007000000
+  canRecolor: 1
+  par: 8
+  startingGraph: {fileID: 0}

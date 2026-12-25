@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Now They Know
   hint: Everything they have learned, all at once.
+  help: 'Red fuzzies move away. For the others use a second switch: when a fuzzy
+    is in a radius of 4, orbit counter, otherwise move towards.'
   fuzzies:
   - position: {x: -10, y: 4.5}
     color: 0

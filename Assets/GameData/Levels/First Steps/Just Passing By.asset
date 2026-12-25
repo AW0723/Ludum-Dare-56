@@ -15,6 +15,7 @@ MonoBehaviour:
   title: Just Passing By
   hint: Triangles only need to be touched once. Hexagons need company at the moment
     everything else is done.
+  help: Wire "move towards" into movement and watch who passes over the triangles.
   fuzzies:
   - position: {x: 10.5, y: 4}
     color: 0

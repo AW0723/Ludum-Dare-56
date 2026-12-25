@@ -38,29 +38,39 @@ public class LevelTests
         new Solution("Group Hug", "toward", "_", "BBB"),
         new Solution("Just Passing By", "toward", "_", "BBB"),
         new Solution("Everybody Out", "away", "_", "BBB"),
+        new Solution("Look First", "sw(near(4),_,toward)", "_", "BBB"),
+        new Solution("Two Plans", "sw(near(4),away,toward)", "_", "BBB"),
         new Solution("Not That Close", "sw(near(3),_,toward)", "_", "BBB"),
+        new Solution("All By Yourself", "sw(near(4),_,toward)", "_", "BBB"),
         new Solution("Safe Distance", "sw(near(5),away,_)", "_", "BBB"),
-        new Solution("Awkward Party", "sw(near(4),away,toward)", "_", "BBBB"),
-        new Solution("Odd One Out", "sw(near(3),toward,away)", "_", "BBBB"),
-        new Solution("Elbow Room", "sw(near(6),away,toward)", "_", "BBBB"),
-        new Solution("Follow Me", "sw(is(mine,Green),toward,away)", "_", "GB"),
-        new Solution("Stay Put", "sw(is(mine,Green),away,_)", "_", "BGBG"),
-        new Solution("Two Minds", "sw(is(mine,Green),toward,away)", "_", "BGGG"),
-        new Solution("Conga Line", "sw(is(mine,Green),away,toward)", "_", "BBBBG"),
-        new Solution("The Long Chase", "sw(is(mine,Green),toward,away)", "_", "GGB"),
-        new Solution("Blushing", "toward", "sw(near(3),Green,_)", "BBBB"),
-        new Solution("Back and Forth", "sw(is(mine,Red),away,toward)", "sw(near(6),Red,_)", "BB"),
-        new Solution("Tag, You Are It", "sw(is(mine,Red),away,toward)", "sw(near(3),Red,_)", "BBB"),
-        new Solution("Bad Breakup", "sw(is(mine,Red),away,toward)", "sw(near(2),Red,_)", "BBBB"),
+        new Solution("Awkward Party", "sw(near(6),away,toward)", "_", "BBBB"),
+        new Solution("Odd One Out", "sw(near(5),toward,away)", "_", "BBBB"),
+        new Solution("Elbow Room", "sw(near(7),away,toward)", "_", "BBBB"),
         new Solution("Dancing Partners", "ccw", "_", "BB"),
         new Solution("Three Is a Crowd", "cw", "_", "BBB"),
         new Solution("May I Have This Dance", "sw(near(5),cw,toward)", "_", "BBB"),
+        new Solution("Paint Job", "sw(is(mine,Green),toward,_)", "_", "GGB"),
+        new Solution("Different Plans", "sw(is(mine,Green),toward,away)", "_", "GGB"),
+        new Solution("Stay Put", "sw(is(mine,Green),away,_)", "_", "BGBG"),
+        new Solution("Follow Me", "sw(is(mine,Green),toward,away)", "_", "GB"),
+        new Solution("Two Minds", "sw(is(mine,Green),toward,away)", "_", "BGGG"),
+        new Solution("The Long Chase", "sw(is(mine,Green),toward,away)", "_", "GGB"),
+        new Solution("Conga Line", "sw(is(mine,Green),away,toward)", "_", "BBBBG"),
         new Solution("Wallflower", "sw(is(mine,Green),cw,away)", "_", "BBG"),
-        new Solution("It Is Catching", "toward", "sw(is(closest,Red),closest,_)", "BBBR"),
+        new Solution("Peer Pressure", "sw(is(closest,Red),away,toward)", "_", "RBRB"),
         new Solution("Popular Kid", "sw(is(closest,Red),toward,away)", "_", "RRBB"),
         new Solution("Red Flags", "sw(is(closest,Red),away,toward)", "_", "BRBR"),
         new Solution("Star Struck", "sw(is(closest,Red),cw,away)", "_", "RRBR"),
-        new Solution("Both at Once", "sw(and(near(4),is(mine,Green)),away,toward)", "_", "GBBG"),
+        new Solution("Green With Envy", "toward", "Green", "BB"),
+        new Solution("First Blush", "toward", "sw(near(4),Green,_)", "BBBB"),
+        new Solution("Blushing", "toward", "sw(near(3),Green,_)", "BBBB"),
+        new Solution("It Is Catching", "toward", "sw(is(closest,Red),closest,_)", "BBBR"),
+        new Solution("Hello, Goodbye", "sw(is(mine,Red),away,toward)", "sw(near(3),Red,_)", "BB"),
+        new Solution("Tag, You Are It", "sw(is(mine,Red),away,toward)", "sw(near(3),Red,_)", "BBB"),
+        new Solution("Bad Breakup", "sw(is(mine,Red),away,toward)", "sw(near(2),Red,_)", "BBBB"),
+        new Solution("Back and Forth", "sw(is(mine,Red),away,toward)", "sw(near(3),Red,_)", "BB"),
+        new Solution("Both at Once", "sw(and(near(3),is(mine,Green)),toward,away)", "_", "BGGB"),
+        new Solution("Brave Little Fuzzy", "sw(and(near(5),is(mine,Green)),away,toward)", "_", "GGBB"),
         new Solution("Picky Dancers", "sw(and(near(4),is(closest,Red)),cw,toward)", "_", "RRRB"),
         new Solution("Now They Know", "sw(is(mine,Red),away,sw(near(4),ccw,toward))", "_", "RRRBB"),
     };
@@ -97,6 +107,47 @@ public class LevelTests
         yield return Load(solution.level);
         Simulate(solution.startColors);
         Assert.That(fuzzyManager.HasWon, Is.False);
+    }
+
+    [Test]
+    public void EveryLevelHasAHintAndHelp()
+    {
+        foreach (LevelDefinition l in Levels)
+        {
+            Assert.That(l.hint, Is.Not.Empty, l.title);
+            Assert.That(l.help, Is.Not.Empty, l.title);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator StartingGraphStillNeedsThePlayer([ValueSource(nameof(solutions))] Solution solution)
+    {
+        yield return Load(solution.level);
+        if (level.startingGraph == null) { yield break; }
+
+        editor.Open(level, "");
+        yield return null;
+        fuzzyManager.StartSimulation(editor.Brain);
+        while (fuzzyManager.IsRunning && fuzzyManager.ElapsedTime < TimeLimit) { fuzzyManager.Step(); }
+        Assert.That(fuzzyManager.HasWon, Is.False);
+    }
+
+    // The first level with a radius is about that number only, so several must work.
+    [UnityTest]
+    public IEnumerator FirstRadiusLevelIsWonWithThePlusButton()
+    {
+        yield return Load("Look First");
+        editor.Open(level, "");
+        yield return null;
+        var sensor = editor.Graph.nodes.OfType<HasFriendInRadiusNode>().Single();
+        int wins = 0;
+        for (int i = 0; i < 6; i++)
+        {
+            sensor.moreButton.onClick.Invoke();
+            Simulate("");
+            if (fuzzyManager.HasWon) { wins++; }
+        }
+        Assert.That(wins, Is.GreaterThanOrEqualTo(3));
     }
 
     [UnityTest]
@@ -148,10 +199,22 @@ public class LevelTests
 
     private void Build(Solution solution)
     {
-        var builder = new GraphBuilder(editor.Graph, level.allowedNodes);
+        var builder = new GraphBuilder(editor.Graph, AvailableNodes());
         var output = (BehaviorOutputNode)editor.Brain;
         builder.Connect(solution.movement, output.movementInput);
         builder.Connect(solution.color, output.signalInput);
+    }
+
+    // What the palette offers plus what already lies on the table.
+    private List<NodeKind> AvailableNodes()
+    {
+        var kinds = new List<NodeKind>(level.allowedNodes);
+        if (level.startingGraph == null) { return kinds; }
+        foreach (NodeKind kind in System.Enum.GetValues(typeof(NodeKind)))
+        {
+            if (level.startingGraph.text.Contains(NodeCatalog.Get(kind).prefabPath + "\"")) { kinds.Add(kind); }
+        }
+        return kinds;
     }
 
     private float Simulate(string startColors)

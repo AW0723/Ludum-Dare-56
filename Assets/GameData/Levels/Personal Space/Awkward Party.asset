@@ -14,38 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Awkward Party
   hint: Come closer. No, not that close.
+  help: When a fuzzy is in the radius, move away. Otherwise move towards. A radius
+    of 6 works.
   fuzzies:
-  - position: {x: -7, y: 4}
+  - position: {x: -6.5, y: 1.5}
     color: 0
-  - position: {x: 11, y: 0}
+  - position: {x: -5.5, y: 4}
     color: 0
-  - position: {x: -2.5, y: 0}
+  - position: {x: -4.5, y: 1}
     color: 0
-  - position: {x: -10.5, y: 4}
+  - position: {x: 9, y: 4.5}
     color: 0
   targets:
   - type: 0
     count: 1
-    position: {x: 1, y: 1.3}
-    scale: 1.2
+    position: {x: 5.2, y: 3.2}
+    scale: 1.7
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -5.7, y: 6.6}
-    scale: 1.2
+    position: {x: -4.5, y: 5.9}
+    scale: 1.7
     needsColor: 0
     color: 0
   - type: 0
     count: 1
-    position: {x: -4.6, y: 2.7}
-    scale: 1.2
-    needsColor: 0
-    color: 0
-  - type: 0
-    count: 1
-    position: {x: -9.1, y: 4.5}
-    scale: 1.2
+    position: {x: -8.4, y: 1.3}
+    scale: 1.7
     needsColor: 0
     color: 0
   allowedNodes: 0000000001000000020000000300000004000000

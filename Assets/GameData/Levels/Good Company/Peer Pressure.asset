@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c3a4a2b9fb93d428eef1cd160f48a5, type: 3}
+  m_Name: Peer Pressure
+  m_EditorClassIdentifier: 
+  title: Peer Pressure
+  hint: 'New: fuzzies can see the color of the closest fuzzy. What should they do
+    when it is red?'
+  help: When the closest fuzzy is red, move away. Otherwise move towards.
+  fuzzies:
+  - position: {x: -2.5, y: 3.5}
+    color: 2
+  - position: {x: 3, y: 2}
+    color: 0
+  - position: {x: 7, y: 2}
+    color: 2
+  - position: {x: -6, y: 4.5}
+    color: 0
+  targets:
+  - type: 0
+    count: 1
+    position: {x: -1.7, y: 2}
+    scale: 1.3
+    needsColor: 0
+    color: 0
+  - type: 0
+    count: 1
+    position: {x: -5.7, y: 2}
+    scale: 1.3
+    needsColor: 0
+    color: 0
+  - type: 0
+    count: 1
+    position: {x: -10.9, y: 5.9}
+    scale: 1.3
+    needsColor: 0
+    color: 0
+  allowedNodes: 0000000001000000
+  canRecolor: 0
+  par: 5
+  startingGraph: {fileID: 4900000, guid: d498a418b24f02a4cb365ab726d85d77, type: 3}

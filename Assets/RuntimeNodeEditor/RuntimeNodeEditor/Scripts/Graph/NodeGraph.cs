@@ -27,6 +27,7 @@ namespace RuntimeNodeEditor
 
         //  cache
         private SocketOutput _currentDraggingSocket;
+        private SocketInput _currentDraggingInput;
         private Vector2 _pointerOffset;
         private Vector2 _localPointerPos;
         private Vector2 _duplicateOffset;
@@ -53,6 +54,8 @@ namespace RuntimeNodeEditor
 
             _signalSystem.OnOutputSocketDragStartEvent += OnOutputDragStarted;
             _signalSystem.OnOutputSocketDragDropEvent += OnOutputDragDroppedTo;
+            _signalSystem.OnInputSocketDragStartEvent += OnInputDragStarted;
+            _signalSystem.OnInputSocketDragDropEvent += OnInputDragDroppedTo;
             _signalSystem.OnInputSocketClickEvent += OnInputSocketClicked;
             _signalSystem.OnOutputSocketClickEvent += OnOutputSocketClicked;
             _signalSystem.OnNodePointerDownEvent += OnNodePointerDown;
@@ -365,6 +368,21 @@ namespace RuntimeNodeEditor
 
             _currentDraggingSocket = null;
             drawer.CancelDrag();
+        }
+
+        protected virtual void OnInputDragStarted(SocketInput socketOnDrag)
+        {
+            _currentDraggingInput = socketOnDrag;
+            drawer.StartDrag(socketOnDrag);
+            drawer.UpdateDraw();
+        }
+
+        //  the same as dropping the output on the input
+        protected virtual void OnInputDragDroppedTo(SocketOutput target)
+        {
+            _currentDraggingSocket = target;
+            OnOutputDragDroppedTo(_currentDraggingInput);
+            _currentDraggingInput = null;
         }
 
         protected virtual void OnOutputDragStarted(SocketOutput socketOnDrag)

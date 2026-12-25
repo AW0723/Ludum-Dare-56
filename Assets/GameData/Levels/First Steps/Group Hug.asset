@@ -15,6 +15,7 @@ MonoBehaviour:
   title: Group Hug
   hint: All fuzzies share the same behavior. What happens when three of them follow
     it?
+  help: The hexagon needs all three at once. Wire "move towards" into movement.
   fuzzies:
   - position: {x: -4.97, y: 4.58}
     color: 0

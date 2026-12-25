@@ -15,6 +15,7 @@ MonoBehaviour:
   title: Too Close
   hint: Every fuzzy only ever notices the fuzzy closest to it. Right click a node
     or a wire to remove it.
+  help: They need to go apart. Wire "move away" into movement.
   fuzzies:
   - position: {x: 0.84, y: 2.11}
     color: 0

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: Picky Dancers
   hint: The right partner, at the right distance.
+  help: Combine "has fuzzy in radius" (4) and "closest color is red" with "and".
+    When true, orbit clockwise. Otherwise move towards.
   fuzzies:
   - position: {x: -8, y: 4.5}
     color: 0
